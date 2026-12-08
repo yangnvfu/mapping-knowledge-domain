@@ -1,0 +1,20 @@
+==== A组数据处理日志 ====
+原始文件：D:\zstp\train-00000-of-00001.parquet
+原始总记录数：381187
+原始字段：['id', 'title', 'author', 'dynasty', 'genre', 'collection', 'chapter', 'section', 'rhythmic', 'paragraphs', 'content', 'char_count', 'notes', 'source_file']
+
+实际存在关键字段：['id', 'title', 'author', 'dynasty', 'content']
+
+关键字段空值统计：
+    id: 0
+    title: 0
+    author: 0
+    dynasty: 0
+    content: 0
+
+id重复记录数：0
+过滤无效记录数：0
+清洗后有效总记录：381187
+
+已输出清洗数据集：D:\zstp\poems_clean.csv
+已输出人工抽样样本 100 条：D:\zstp\sample_check.csv
