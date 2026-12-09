@@ -6,7 +6,7 @@ import PoemPanel from './components/PoemPanel.vue'
 import PoetLibrary from './components/PoetLibrary.vue'
 import PoemLibrary from './components/PoemLibrary.vue'
 import QAView from './components/QAView.vue'
-import { fetchPoemsByNode, fetchPoetDetail } from './api/index.js'
+import { fetchPoemsByNode, fetchPoetDetail, hasPoetRelations } from './api/index.js'
 
 const currentView = ref('poet-cards')
 
@@ -61,6 +61,7 @@ async function handleNodeClick(node) {
 
 /**
  * 从诗人卡片跳转到诗人图谱，并聚焦该诗人
+ * 始终传入诗人 id：已收录关系则聚焦一跳邻居，未收录则由图谱提示并展示完整图谱
  * @param {Object} poet - 诗人数据
  */
 function goPoetGraph(poet) {
@@ -70,6 +71,11 @@ function goPoetGraph(poet) {
   poetBio.value = null
   relations.value = []
 }
+
+/** 当前是否处于有效聚焦（诗人已收录关系数据） */
+const focusActive = computed(
+  () => !!focusPoetId.value && hasPoetRelations(focusPoetId.value)
+)
 
 /**
  * 取消聚焦，显示完整诗人图谱
@@ -113,7 +119,7 @@ function showQAPoem(poem) {
       <div v-else class="graph-layout">
         <div class="graph-wrap">
           <button
-            v-if="currentView === 'poet-graph' && focusPoetId"
+            v-if="currentView === 'poet-graph' && focusActive"
             class="back-btn"
             @click="clearFocus"
           >

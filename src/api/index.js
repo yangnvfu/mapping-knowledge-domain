@@ -16,14 +16,33 @@ import {
   nodes,
   links,
   CATEGORIES,
-  poetNodes,
-  poetLinks,
-  POET_CATEGORIES,
   poemDetails,
   poetDetails,
   poemAppreciation,
   qaPairs
 } from '../data/mockGraph.js'
+
+// 诗人图谱：节点 id 复用诗人库真实 id（如 P0002），与 PoetLibrary 对齐
+import {
+  poetNodes,
+  poetLinks,
+  POET_CATEGORIES,
+  poetGraphBios
+} from '../data/poetGraph.js'
+
+/** 诗人图谱中收录了关系数据的诗人 id 集合 */
+const poetGraphIdSet = new Set(
+  poetNodes.filter(n => n.label === 'Poet').map(n => n.id)
+)
+
+/**
+ * 判断某诗人在诗人图谱中是否收录了关系数据
+ * @param {string} id - 诗人真实 id，如 P0002
+ * @returns {boolean}
+ */
+export function hasPoetRelations(id) {
+  return poetGraphIdSet.has(id)
+}
 
 /**
  * 获取图谱数据
@@ -38,24 +57,27 @@ import {
  */
 export async function fetchGraph(viewType = 'all', focusId = null) {
   if (viewType === 'poet') {
-    let visNodes = poetNodes
-    let visLinks = poetLinks
-
-    if (focusId) {
-      // 收集与焦点诗人直接相连的节点 id
+    // 聚焦诗人图谱：只保留焦点诗人及其一跳邻居（好友/父子/兄弟/流派/祖籍）
+    if (focusId && poetGraphIdSet.has(focusId)) {
       const related = new Set([focusId])
       poetLinks.forEach(l => {
         if (l.source === focusId) related.add(l.target)
         if (l.target === focusId) related.add(l.source)
       })
-      visNodes = poetNodes.filter(n => related.has(n.id))
-      visLinks = poetLinks.filter(l => related.has(l.source) && related.has(l.target))
+      return Promise.resolve({
+        nodes: poetNodes.filter(n => related.has(n.id)),
+        links: poetLinks.filter(l => related.has(l.source) && related.has(l.target)),
+        categories: POET_CATEGORIES,
+        focused: true
+      })
     }
 
+    // 未指定焦点，或该诗人尚未收录关系数据时，展示完整诗人图谱
     return Promise.resolve({
-      nodes: visNodes,
-      links: visLinks,
-      categories: POET_CATEGORIES
+      nodes: poetNodes,
+      links: poetLinks,
+      categories: POET_CATEGORIES,
+      focused: false
     })
   }
 
@@ -146,7 +168,7 @@ export async function fetchPoetDetail(node) {
     return Promise.resolve({ bio: null, relations: [] })
   }
 
-  const bio = poetDetails[node.id]?.bio || null
+  const bio = poetGraphBios[node.id] || poetDetails[node.id]?.bio || null
   const relations = poetLinks
     .filter(l => l.source === node.id || l.target === node.id)
     .map(l => {
@@ -156,6 +178,18 @@ export async function fetchPoetDetail(node) {
     })
 
   return Promise.resolve({ bio, relations })
+}
+
+/**
+ * 查询诗人完整详情（人物生平、主要成就、艺术特点、主要作品）
+ * @param {string} id - 诗人节点 id，例如 p1
+ * @returns {Promise<Object|null>}
+ */
+export async function fetchPoetFullDetail(id) {
+  const detail = poetDetails[id]
+  if (!detail) return Promise.resolve(null)
+
+  return Promise.resolve({ id, ...detail })
 }
 
 /**

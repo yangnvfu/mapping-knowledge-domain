@@ -33,6 +33,9 @@ Thumbs.db
 *.tmp
 *.temp
 .tmp_pdf_read/
+.tmp-chrome*/
+.tmp_*.png
+.tmp_*.mjs
 
 # WorkBuddy local data
 .workbuddy/

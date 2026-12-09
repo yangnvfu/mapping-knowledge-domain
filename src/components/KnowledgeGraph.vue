@@ -2,6 +2,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import { fetchGraph } from '../api/index.js'
+import AVATAR_CROP from '../data/avatar-crop.js'
 
 const props = defineProps({
   viewType: { type: String, default: 'all' },
@@ -12,6 +13,104 @@ const emit = defineEmits(['node-click'])
 
 const chartEl = ref(null)
 let chart = null
+let renderToken = 0
+
+// 头像裁圆缓存：url -> Promise<dataURL>，避免重复解码与绘制
+const circleCache = new Map()
+
+/**
+ * 把一张头像裁成圆形（含白色描边），返回 PNG dataURL
+ * 默认居中等比裁剪；配置了 crop 时用"顶部对齐 + 放大"把全身像的头部找回来
+ * @param {string} url - 头像地址
+ * @param {{zoom: number, focusY: number}|null} crop - 裁剪参数，null 表示默认居中
+ * @returns {Promise<string|null>} 圆形头像 dataURL，失败返回 null
+ */
+function toCircleDataUrl(url, crop = null) {
+  const cacheKey = crop ? `${url}|${crop.zoom}|${crop.focusY}|${crop.focusX || 0.5}` : url
+  if (circleCache.has(cacheKey)) return circleCache.get(cacheKey)
+
+  const task = new Promise(resolve => {
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      try {
+        const size = 128
+        const canvas = document.createElement('canvas')
+        canvas.width = size
+        canvas.height = size
+        const ctx = canvas.getContext('2d')
+        const radius = size / 2 - 1
+
+        // 默认：等比铺满 + 居中（适合头/半身特写）
+        // 配置 crop：按 zoom 放大、focusY 上移取景（适合全身立像，把头找回来）
+        let sx, sy, sw, sh
+        if (crop) {
+          // 与裁剪实验一致：按 zoom 缩小取景框、focusY/focusX 调整取景位置，再换算成源图坐标
+          const zoom = crop.zoom || 1
+          const focusY = crop.focusY == null ? 0.5 : crop.focusY
+          const focusX = crop.focusX == null ? 0.5 : crop.focusX
+          const sc = Math.max(size / img.width, size / img.height)
+          const view = size / zoom
+          sw = sh = view / sc
+          sx = ((size - view) * focusX) / sc             // 水平焦点：0 左、0.5 居中
+          sy = ((size - view) * focusY) / sc             // 垂直焦点：0 顶部、0.5 居中
+        } else {
+          const scale = Math.max(size / img.width, size / img.height)
+          sw = size / scale
+          sh = size / scale
+          sx = (img.width - sw) / 2
+          sy = (img.height - sh) / 2
+        }
+
+        ctx.save()
+        ctx.beginPath()
+        ctx.arc(size / 2, size / 2, radius, 0, Math.PI * 2)
+        ctx.closePath()
+        ctx.clip()
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size)
+        ctx.restore()
+
+        // 外圈白色描边 + 内圈淡褐细线，让圆形边界在浅色背景上清晰
+        ctx.beginPath()
+        ctx.arc(size / 2, size / 2, radius - 3, 0, Math.PI * 2)
+        ctx.lineWidth = 6
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'
+        ctx.stroke()
+
+        ctx.beginPath()
+        ctx.arc(size / 2, size / 2, radius - 7, 0, Math.PI * 2)
+        ctx.lineWidth = 2
+        ctx.strokeStyle = 'rgba(150, 120, 80, 0.4)'
+        ctx.stroke()
+
+        resolve(canvas.toDataURL('image/png'))
+      } catch (e) {
+        resolve(null)
+      }
+    }
+    img.onerror = () => resolve(null)
+    img.src = url
+  })
+
+  circleCache.set(cacheKey, task)
+  return task
+}
+
+/**
+ * 为所有带头像的诗人节点预生成圆形头像
+ * @param {{nodes: Array}} data - 图数据，命中节点会被写入 circleAvatar 字段
+ */
+async function prepareCircleAvatars(data) {
+  const targets = data.nodes.filter(n => n.label === 'Poet' && n.avatar)
+  if (!targets.length) return
+
+  const urls = await Promise.all(
+    targets.map(n => toCircleDataUrl(n.avatar, AVATAR_CROP[n.id] || null))
+  )
+  targets.forEach((n, i) => {
+    if (urls[i]) n.circleAvatar = urls[i]
+  })
+}
 
 /**
  * 把图数据映射成 ECharts graph 系列配置
@@ -20,18 +119,23 @@ let chart = null
 function buildOption(data) {
   const titles = {
     all: ['古诗词知识图谱', '点击节点查看相关诗词'],
-    poet: ['诗人知识图谱', '好友 · 父子 · 兄弟 · 流派 · 祖籍'],
+    poet: ['诗人知识图谱', '好友 · 兄弟 · 同流派 · 祖籍'],
     poem: ['诗词知识图谱', '诗人 — 朝代 — 诗词 — 意象 — 题材（开题报告本体）']
   }
   let [title, subtitle] = titles[props.viewType] || titles.all
+  let focused = false
 
   // 聚焦某诗人时，标题显示该诗人姓名
-  if (props.viewType === 'poet' && props.focusId) {
+  if (props.viewType === 'poet' && props.focusId && data.focused) {
     const focusNode = data.nodes.find(n => n.id === props.focusId)
     if (focusNode) {
       title = `${focusNode.name} · 关系图谱`
       subtitle = `仅显示与 ${focusNode.name} 直接相关的节点`
+      focused = true
     }
+  } else if (props.viewType === 'poet' && props.focusId && !data.focused) {
+    // 该诗人尚未收录关系数据，退回显示完整图谱
+    subtitle = '该诗人暂未收录关系数据，已展示完整诗人图谱'
   }
 
   return {
@@ -39,7 +143,7 @@ function buildOption(data) {
       text: title,
       subtext: subtitle,
       left: 20,
-      top: props.focusId ? 56 : 16,
+      top: focused ? 56 : 16,
       textStyle: { fontSize: 18, fontWeight: 500 }
     },
     legend: [
@@ -65,13 +169,34 @@ function buildOption(data) {
         layout: 'force',
         roam: true,
         draggable: true,
-        data: data.nodes.map(n => ({
-          ...n,
-          name: n.name,
-          symbolSize: n.label === 'Poem' ? 34 : 26,
-          categoryName: data.categories.find(c => c.key === n.label)?.name,
-          itemStyle: { color: data.categories.find(c => c.key === n.label)?.color }
-        })),
+        data: data.nodes.map(n => {
+          const cat = data.categories.find(c => c.key === n.label)
+          // 诗人节点若有本地头像，用裁好的圆形头像替代圆点
+          const hasAvatar = n.label === 'Poet' && !!n.avatar
+          const node = {
+            ...n,
+            name: n.name,
+            symbol: hasAvatar
+              ? 'image://' + (n.circleAvatar || n.avatar)
+              : 'circle',
+            symbolSize: hasAvatar ? 50 : (n.label === 'Poem' ? 34 : 26),
+            categoryName: cat?.name,
+            itemStyle: { color: cat?.color }
+          }
+          if (hasAvatar) {
+            node.label = {
+              show: true,
+              position: 'bottom',
+              distance: 5,
+              fontSize: 12,
+              color: '#4a3a2a',
+              backgroundColor: 'rgba(247,244,238,0.82)',
+              padding: [2, 5],
+              borderRadius: 4
+            }
+          }
+          return node
+        }),
         links: data.links.map(l => ({
           ...l,
           sourceName: data.nodes.find(n => n.id === l.source)?.name,
@@ -95,8 +220,14 @@ function buildOption(data) {
  * 加载数据并渲染图表
  */
 async function render() {
+  const token = ++renderToken
   const data = await fetchGraph(props.viewType, props.focusId)
-  if (!chart) return
+  if (!chart || token !== renderToken) return
+
+  // 先把头像裁成圆形，再交给 ECharts 绘制
+  await prepareCircleAvatars(data)
+  if (!chart || token !== renderToken) return
+
   chart.setOption(buildOption(data), true)
 }
 

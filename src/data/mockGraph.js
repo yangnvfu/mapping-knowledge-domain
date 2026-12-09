@@ -11,6 +11,15 @@
  * 等 C 的 API 就绪后，改用 api/index.js 中的真实请求即可，本文件可整体删除。
  */
 
+// 头像来源：Wikimedia Commons 收录的公有领域历史画像
+import avatarLiBai from '../assets/avatars/p1.png'
+import avatarDuFu from '../assets/avatars/p2.jpg'
+import avatarWangWei from '../assets/avatars/p3.jpg'
+import avatarSuShi from '../assets/avatars/p4.jpg'
+import avatarSuXun from '../assets/avatars/p5.jpg'
+import avatarSuZhe from '../assets/avatars/p6.jpg'
+import avatarMengHaoran from '../assets/avatars/p7.jpg'
+
 /**
  * 诗词图谱 —— 实体类别与显示样式（严格对齐开题报告）
  * 5 类实体：诗人/朝代/诗词/意象/题材
@@ -114,49 +123,140 @@ export const poetDetails = {
     dynasty: '唐',
     birth: '701 — 762',
     title: '诗仙',
-    bio: '字太白，号青莲居士，唐代伟大的浪漫主义诗人。其诗风豪放飘逸，想象丰富，代表作有《静夜思》《将进酒》等。'
+    avatar: avatarLiBai,
+    bio: '字太白，号青莲居士，唐代伟大的浪漫主义诗人。其诗风豪放飘逸，想象丰富，代表作有《静夜思》《将进酒》等。',
+    life: '李白出生于碎叶，长于蜀地。青年时期漫游四方，追求功业；天宝初年被召入长安供奉翰林，后因不愿逢迎权贵而赐金放还。安史之乱中参与永王幕府，流放夜郎，途中遇赦，晚年终老于当涂。',
+    achievements: [
+      '被后人誉为“诗仙”，与杜甫并称“李杜”',
+      '把盛唐诗歌的浪漫主义推向高峰',
+      '乐府诗与歌行体成就突出，代表作广为流传'
+    ],
+    artisticFeatures: [
+      '豪放飘逸，情感奔放而富有气势',
+      '想象奇特，善用夸张与神话意象',
+      '语言清新自然，兼具民歌的明快与文人的华采'
+    ],
+    majorWorks: ['《静夜思》', '《将进酒》', '《蜀道难》', '《望庐山瀑布》', '《行路难》']
   },
   p2: {
     name: '杜甫',
     dynasty: '唐',
     birth: '712 — 770',
     title: '诗圣',
-    bio: '字子美，自号少陵野老，唐代伟大的现实主义诗人。其诗沉郁顿挫，反映社会现实，被后世称为"诗史"。'
+    avatar: avatarDuFu,
+    bio: '字子美，自号少陵野老，唐代伟大的现实主义诗人。其诗沉郁顿挫，反映社会现实，被后世称为“诗史”。',
+    life: '杜甫出生于河南巩县，早年漫游吴越、齐赵。长安十年困守，仕途失意；安史之乱后弃官入蜀，在成都浣花溪畔筑草堂。晚年漂泊夔州、湖湘一带，卒于湘江舟中。',
+    achievements: [
+      '被尊为“诗圣”，其诗被称为“诗史”',
+      '真实记录安史之乱前后社会动荡与民生疾苦',
+      '律诗艺术登峰造极，对后世影响深远'
+    ],
+    artisticFeatures: [
+      '沉郁顿挫，情感深广而表达含蓄',
+      '善于以细节描绘现实生活与社会图景',
+      '章法严谨，对仗精工，尤擅七律'
+    ],
+    majorWorks: ['《登高》', '《春望》', '《茅屋为秋风所破歌》', '“三吏”“三别”', '《北征》']
   },
   p3: {
     name: '王维',
     dynasty: '唐',
     birth: '701 — 761',
     title: '诗佛',
-    bio: '字摩诘，唐代山水田园诗人。诗中有画，画中有诗，擅长以自然意象寄托情思。'
+    avatar: avatarWangWei,
+    bio: '字摩诘，唐代山水田园诗人。诗中有画，画中有诗，擅长以自然意象寄托情思。',
+    life: '王维籍贯太原，后迁蒲州。少年即以诗名，开元年间进士及第，官至尚书右丞，世称“王右丞”。中年后半官半隐，晚年隐居辋川别业，安史之乱后获赦复职。',
+    achievements: [
+      '盛唐山水田园诗派代表，与孟浩然并称“王孟”',
+      '被苏轼评价为“诗中有画，画中有诗”',
+      '诗、画、音乐、书法皆精，体现文人艺术的综合修养'
+    ],
+    artisticFeatures: [
+      '清新自然，意境空灵幽远',
+      '善于经营画面感，色彩与空间层次分明',
+      '融入禅意，追求静穆与物我两忘'
+    ],
+    majorWorks: ['《相思》', '《山居秋暝》', '《使至塞上》', '《鹿柴》', '《送元二使安西》']
   },
   p4: {
     name: '苏轼',
     dynasty: '宋',
     birth: '1037 — 1101',
     title: '东坡居士',
-    bio: '字子瞻，号东坡居士，北宋文学家。诗词文书画皆精，词开豪放一派，影响深远。'
+    avatar: avatarSuShi,
+    bio: '字子瞻，号东坡居士，北宋文学家。诗词文书画皆精，词开豪放一派，影响深远。',
+    life: '苏轼出生于四川眉山，嘉祐年间进士及第。因“乌台诗案”被贬黄州，后又谪惠州、儋州。晚年遇赦北归，病逝于常州。一生屡遭贬谪，却始终旷达乐观。',
+    achievements: [
+      '与父苏洵、弟苏辙合称“三苏”，同列“唐宋八大家”',
+      '开创豪放词风，扩大词的题材与表现力',
+      '诗、词、文、书、画皆有极高成就'
+    ],
+    artisticFeatures: [
+      '豪放清旷，善于在困境中写出豁达胸襟',
+      '以诗为词，题材广阔，议论与抒情相融',
+      '富有理趣，常在自然景物中寄寓人生思考'
+    ],
+    majorWorks: ['《水调歌头·明月几时有》', '《念奴娇·赤壁怀古》', '《定风波》', '《赤壁赋》', '《题西林壁》']
   },
   p5: {
     name: '苏洵',
     dynasty: '宋',
     birth: '1009 — 1066',
     title: '老泉',
-    bio: '字明允，号老泉，北宋散文家。与苏轼、苏辙合称"三苏"，同列"唐宋八大家"。'
+    avatar: avatarSuXun,
+    bio: '字明允，号老泉，北宋散文家。与苏轼、苏辙合称“三苏”，同列“唐宋八大家”。',
+    life: '苏洵出生于四川眉山，早年不喜仕学，二十七岁后发奋读书。嘉祐初年携二子入京，文章受到欧阳修赏识，名声大振。曾授秘书省校书郎，参与编纂礼书，治平三年卒于京师。',
+    achievements: [
+      '与苏轼、苏辙合称“三苏”，同列“唐宋八大家”',
+      '以散文议论见长，政论文章影响很大',
+      '教养苏轼、苏辙成才，形成重要的文学家族'
+    ],
+    artisticFeatures: [
+      '议论明畅，逻辑严密',
+      '行文纵横开阖，富有战国纵横家气息',
+      '语言古朴简练，结构完整'
+    ],
+    majorWorks: ['《六国论》', '《管仲论》', '《上欧阳内翰第一书》', '《仲兄字文甫说》']
   },
   p6: {
     name: '苏辙',
     dynasty: '宋',
     birth: '1039 — 1112',
     title: '颍滨遗老',
-    bio: '字子由，号颍滨遗老，北宋散文家。苏轼之弟，与父兄合称"三苏"。'
+    avatar: avatarSuZhe,
+    bio: '字子由，号颍滨遗老，北宋散文家。苏轼之弟，与父兄合称“三苏”。',
+    life: '苏辙出生于四川眉山，与兄苏轼同登进士第。因兄长“乌台诗案”受牵连，贬筠州。宋徽宗时官至门下侍郎，后因党争被贬，晚年退居颍昌，自号“颍滨遗老”。',
+    achievements: [
+      '与父兄合称“三苏”，同列“唐宋八大家”',
+      '政论、史论和记叙文均有较高成就',
+      '其文集《栾城集》流传后世'
+    ],
+    artisticFeatures: [
+      '文风平缓深沉，少激烈而重思辨',
+      '议论精密，善于从史事中总结规律',
+      '叙事简洁明晰，情感内敛'
+    ],
+    majorWorks: ['《黄州快哉亭记》', '《上枢密韩太尉书》', '《三国论》', '《栾城集》']
   },
   p7: {
     name: '孟浩然',
     dynasty: '唐',
     birth: '689 — 740',
     title: '山水诗人',
-    bio: '名浩，字浩然，唐代山水田园诗人。与王维并称"王孟"，隐居襄阳，诗风清淡自然。'
+    avatar: avatarMengHaoran,
+    bio: '名浩，字浩然，唐代山水田园诗人。与王维并称“王孟”，隐居襄阳，诗风清淡自然。',
+    life: '孟浩然生于湖北襄阳，早年隐居鹿门山。四十岁时入长安求仕，应进士举不第，后漫游吴越。曾入张九龄幕府，不久归隐，开元二十八年卒于襄阳。',
+    achievements: [
+      '盛唐山水田园诗派代表，与王维并称“王孟”',
+      '以五言诗见长，扩大了山水田园诗的表现范围',
+      '诗风清淡自然，对后世隐逸诗影响深远'
+    ],
+    artisticFeatures: [
+      '清淡自然，语言平易而意味悠长',
+      '善于白描，景物与日常生活融为一体',
+      '多写隐居、行旅与田园风光'
+    ],
+    majorWorks: ['《春晓》', '《宿建德江》', '《过故人庄》', '《望洞庭湖赠张丞相》', '《夜归鹿门歌》']
   }
 }
 
@@ -207,9 +307,10 @@ export const qaPairs = [
  * 诗人图谱（独立于诗词图谱）
  *
  * 与诗词图谱的"诗人—朝代—诗词—意象—题材"骨架不同，
- * 诗人图谱以诗人为中心，刻画诗人之间的社会关系与身份属性：
- * - 实体类别：诗人 / 朝代 / 流派 / 祖籍
- * - 关系类型：属于 / 好友 / 父子 / 兄弟 / 师承 / 同流派 / 祖籍
+ * 诗人图谱以诗人为中心，刻画诗人之间的社会关系与身份属性。
+ * 数据集全部为唐代诗人，朝代实体无区分度，故不设朝代节点：
+ * - 实体类别：诗人 / 流派 / 祖籍
+ * - 关系类型：好友 / 父子 / 兄弟 / 师承 / 同流派 / 祖籍
  *
  * 历史依据（教学演示用，均为通行说法）：
  * - 好友：李白与杜甫、王维与孟浩然
@@ -221,7 +322,6 @@ export const qaPairs = [
 /** 诗人图谱的实体类别 */
 export const POET_CATEGORIES = [
   { name: '诗人', key: 'Poet', color: '#e8834a' },
-  { name: '朝代', key: 'Dynasty', color: '#8c8c8c' },
   { name: '流派', key: 'School', color: '#7b6fb0' },
   { name: '祖籍', key: 'Origin', color: '#4a8f6b' }
 ]
@@ -236,30 +336,19 @@ export const poetNodes = [
   { id: 'p6', name: '苏辙', label: 'Poet', category: 0 },
   { id: 'p7', name: '孟浩然', label: 'Poet', category: 0 },
 
-  { id: 'd1', name: '唐', label: 'Dynasty', category: 1 },
-  { id: 'd2', name: '宋', label: 'Dynasty', category: 1 },
+  { id: 's1', name: '浪漫主义', label: 'School', category: 1 },
+  { id: 's2', name: '现实主义', label: 'School', category: 1 },
+  { id: 's3', name: '山水田园', label: 'School', category: 1 },
+  { id: 's4', name: '豪放派', label: 'School', category: 1 },
 
-  { id: 's1', name: '浪漫主义', label: 'School', category: 2 },
-  { id: 's2', name: '现实主义', label: 'School', category: 2 },
-  { id: 's3', name: '山水田园', label: 'School', category: 2 },
-  { id: 's4', name: '豪放派', label: 'School', category: 2 },
-
-  { id: 'o1', name: '陇西', label: 'Origin', category: 3 },
-  { id: 'o2', name: '河南巩县', label: 'Origin', category: 3 },
-  { id: 'o3', name: '眉山', label: 'Origin', category: 3 },
-  { id: 'o4', name: '襄阳', label: 'Origin', category: 3 }
+  { id: 'o1', name: '陇西', label: 'Origin', category: 2 },
+  { id: 'o2', name: '河南巩县', label: 'Origin', category: 2 },
+  { id: 'o3', name: '眉山', label: 'Origin', category: 2 },
+  { id: 'o4', name: '襄阳', label: 'Origin', category: 2 }
 ]
 
 /** 诗人图谱关系 */
 export const poetLinks = [
-  { source: 'p1', target: 'd1', value: '属于' },
-  { source: 'p2', target: 'd1', value: '属于' },
-  { source: 'p3', target: 'd1', value: '属于' },
-  { source: 'p7', target: 'd1', value: '属于' },
-  { source: 'p4', target: 'd2', value: '属于' },
-  { source: 'p5', target: 'd2', value: '属于' },
-  { source: 'p6', target: 'd2', value: '属于' },
-
   { source: 'p1', target: 'p2', value: '好友' },
   { source: 'p3', target: 'p7', value: '好友' },
 

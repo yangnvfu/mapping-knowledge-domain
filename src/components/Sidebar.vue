@@ -1,5 +1,9 @@
 <script setup>
 import { ref } from 'vue'
+import poetIcon from '../assets/icons/poet.png'
+import poemIcon from '../assets/icons/poem.png'
+import qaIcon from '../assets/icons/qa.png'
+import poemGraphIcon from '../assets/icons/poem-graph.png'
 
 const props = defineProps({
   current: { type: String, required: true }
@@ -11,7 +15,7 @@ const groups = [
   {
     key: 'poet',
     label: '诗人库',
-    icon: 'P',
+    icon: poetIcon,
     children: [
       { key: 'poet-cards', label: '诗人卡片' },
       { key: 'poet-graph', label: '诗人知识图谱' }
@@ -20,7 +24,7 @@ const groups = [
   {
     key: 'poem',
     label: '诗词库',
-    icon: 'S',
+    icon: poemIcon,
     children: [
       { key: 'poem-appreciation', label: '诗词鉴赏' },
       { key: 'poem-graph', label: '诗词知识图谱' }
@@ -29,7 +33,7 @@ const groups = [
   {
     key: 'qa',
     label: '诗词问答',
-    icon: 'Q',
+    icon: qaIcon,
     children: []
   }
 ]
@@ -48,7 +52,7 @@ function select(key) {
 <template>
   <aside class="sidebar">
     <div class="brand">
-      <span class="brand-mark">诗</span>
+      <img class="brand-mark" :src="poemGraphIcon" alt="古诗词鉴赏" />
       <div>
         <p class="brand-title">古诗词知识图谱</p>
         <p class="brand-sub">智能查询系统</p>
@@ -62,7 +66,7 @@ function select(key) {
           :class="{ active: props.current.startsWith(group.key) }"
           @click="group.children.length ? toggleGroup(group.key) : select('qa')"
         >
-          <span class="group-icon">{{ group.icon }}</span>
+          <img class="group-icon" :src="group.icon" :alt="group.label" />
           <span class="group-label">{{ group.label }}</span>
           <span v-if="group.children.length" class="arrow">{{ expanded[group.key] ? '−' : '+' }}</span>
         </button>
@@ -81,10 +85,6 @@ function select(key) {
         </div>
       </div>
     </nav>
-
-    <div class="footer">
-      <p>知识图谱课程大作业</p>
-    </div>
   </aside>
 </template>
 
@@ -107,16 +107,10 @@ function select(key) {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--foreground);
-  color: var(--background);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  font-weight: 500;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-title {
@@ -165,15 +159,10 @@ function select(key) {
 }
 
 .group-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background: var(--secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  color: var(--muted-foreground);
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .group-label {
@@ -221,10 +210,4 @@ function select(key) {
   opacity: 0.6;
 }
 
-.footer {
-  padding: 14px 16px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--muted-foreground);
-}
 </style>
