@@ -108,7 +108,12 @@ async function prepareCircleAvatars(data) {
     targets.map(n => toCircleDataUrl(n.avatar, AVATAR_CROP[n.id] || null))
   )
   targets.forEach((n, i) => {
-    if (urls[i]) n.circleAvatar = urls[i]
+    if (urls[i]) {
+      n.circleAvatar = urls[i]
+    } else {
+      // 头像文件被删/损坏时加载失败，清空 avatar 让节点回退为「文字圆点」，避免出现破图
+      n.avatar = ''
+    }
   })
 }
 
@@ -179,7 +184,9 @@ function buildOption(data) {
             symbol: hasAvatar
               ? 'image://' + (n.circleAvatar || n.avatar)
               : 'circle',
-            symbolSize: hasAvatar ? 50 : (n.label === 'Poem' ? 34 : 26),
+            symbolSize: hasAvatar
+              ? 50
+              : (n.label === 'Poem' ? 34 : (n.label === 'Theme' ? 20 : (n.label === 'Genre' ? 24 : 26))),
             categoryName: cat?.name,
             itemStyle: { color: cat?.color }
           }
@@ -207,7 +214,13 @@ function buildOption(data) {
           name: c.name,
           itemStyle: { color: c.color }
         })),
-        force: { repulsion: 320, edgeLength: [90, 160], gravity: 0.08 },
+        force: {
+          repulsion: 900,
+          edgeLength: [180, 320],
+          gravity: 0.04,
+          friction: 0.6,
+          edgeStrength: 0.6
+        },
         label: { show: true, position: 'right', fontSize: 12 },
         emphasis: { focus: 'adjacency', lineStyle: { width: 3 } },
         lineStyle: { color: 'source', curveness: 0.1, opacity: 0.6 }

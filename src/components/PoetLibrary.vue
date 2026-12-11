@@ -12,6 +12,8 @@ const visibleCount = ref(60)
 const loading = ref(true)
 const detail = ref(null)
 const detailLoading = ref(false)
+// 头像文件被删除/损坏时加载失败的诗人 id，加载失败后回退显示姓氏首字
+const brokenAvatars = ref(new Set())
 
 /** 当前可见的诗人（分页显示，避免一次渲染上千卡片） */
 const visiblePoets = computed(() => results.value.slice(0, visibleCount.value))
@@ -90,6 +92,17 @@ function viewGraphFromDetail() {
  */
 function initial(p) {
   return p && p.name ? p.name.slice(0, 1) : '诗'
+}
+
+/**
+ * 头像文件加载失败（被删/损坏）时标记该诗人，后续回退显示首字
+ * @param {string} id - 诗人真实 id
+ */
+function markAvatarBroken(id) {
+  if (brokenAvatars.value.has(id)) return
+  const next = new Set(brokenAvatars.value)
+  next.add(id)
+  brokenAvatars.value = next
 }
 
 /**
@@ -205,13 +218,13 @@ function occupationCnList(occupations) {
         <div class="card-head">
           <div class="avatar">
             <img
-              v-if="poet.avatar"
+              v-if="poet.avatar && !brokenAvatars.has(poet.id)"
               :src="poet.avatar"
               :alt="`${poet.name}画像`"
               referrerpolicy="no-referrer"
               loading="lazy"
               decoding="async"
-              @error="$event.target.style.display = 'none'"
+              @error="markAvatarBroken(poet.id)"
             />
             <span v-else class="avatar-fallback">{{ initial(poet) }}</span>
           </div>
@@ -225,6 +238,14 @@ function occupationCnList(occupations) {
         </div>
 
         <p class="poet-bio">{{ poet.summary || '暂无简介' }}</p>
+
+        <div v-if="poet.genres && poet.genres.length" class="card-genres">
+          <span
+            v-for="g in poet.genres.slice(0, 3)"
+            :key="g.name"
+            class="genre-chip"
+          >{{ g.name }}</span>
+        </div>
 
         <div class="card-foot">
           <span class="life">
@@ -260,12 +281,12 @@ function occupationCnList(occupations) {
         <header class="detail-header">
           <div class="detail-avatar">
             <img
-              v-if="detail.avatar"
+              v-if="detail.avatar && !brokenAvatars.has(detail.id)"
               :src="detail.avatar"
               :alt="`${detail.name}画像`"
               referrerpolicy="no-referrer"
               decoding="async"
-              @error="$event.target.style.display = 'none'"
+              @error="markAvatarBroken(detail.id)"
             />
             <span v-else class="avatar-fallback big">{{ initial(detail) }}</span>
           </div>
@@ -281,20 +302,33 @@ function occupationCnList(occupations) {
               字/号：{{ detail.styleNames.join('、') }}
               <template v-if="detail.birthPlace">　籍贯：{{ detail.birthPlace }}</template>
             </p>
-            <p class="detail-bio">{{ detail.bio }}</p>
           </div>
         </header>
 
         <div class="detail-body">
           <section v-if="detail.life" class="detail-section full">
-            <h3>人物生平</h3>
-            <p>{{ detail.life }}</p>
+            <h3>人物简介</h3>
+            <p class="life-text">{{ detail.life }}</p>
           </section>
 
           <section v-if="detail.majorWorks && detail.majorWorks.length" class="detail-section">
             <h3>代表作</h3>
             <div class="work-tags">
               <span v-for="work in detail.majorWorks" :key="work" class="work-tag">{{ work }}</span>
+            </div>
+          </section>
+
+          <section v-if="detail.genres && detail.genres.length" class="detail-section">
+            <h3>体裁分布</h3>
+            <div class="work-tags">
+              <span v-for="g in detail.genres" :key="g.name" class="genre-tag">{{ g.name }} <em>{{ g.count }}</em></span>
+            </div>
+          </section>
+
+          <section v-if="detail.poemTags && detail.poemTags.length" class="detail-section">
+            <h3>诗词题材</h3>
+            <div class="work-tags">
+              <span v-for="t in detail.poemTags" :key="t" class="tag-tag">{{ t }}</span>
             </div>
           </section>
 
@@ -421,7 +455,7 @@ function occupationCnList(occupations) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center;
 }
 
 .avatar-fallback {
@@ -449,12 +483,28 @@ function occupationCnList(occupations) {
   font-size: 13px;
   line-height: 1.8;
   color: var(--foreground);
-  min-height: 48px;
+  /* 锁定 2 行高度（13px×1.8×2≈47px），超出部分由 line-clamp 省略。
+     不使用 flex:1，避免无体裁诗人简介被拉伸成不完整的 3 行。 */
+  height: 47px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  flex: 1;
+}
+
+.card-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.genre-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(176, 122, 161, 0.12);
+  color: #8c5a7d;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .card-foot {
@@ -462,7 +512,9 @@ function occupationCnList(occupations) {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-top: 14px;
+  /* 简介改为固定 2 行后，用 auto 顶边距让底部信息栏贴底，
+     保证有无体裁标签的卡片底部齐平。 */
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
@@ -684,6 +736,10 @@ function occupationCnList(occupations) {
   color: var(--foreground);
 }
 
+.detail-section p.life-text {
+  white-space: pre-line;
+}
+
 .work-tags {
   display: flex;
   flex-wrap: wrap;
@@ -697,6 +753,29 @@ function occupationCnList(occupations) {
   background: rgba(242, 239, 232, 0.8);
   font-size: 12px;
   color: var(--foreground);
+}
+
+.genre-tag {
+  padding: 5px 10px;
+  border: 1px solid rgba(176, 122, 161, 0.35);
+  border-radius: 999px;
+  background: rgba(176, 122, 161, 0.1);
+  font-size: 12px;
+  color: #8c5a7d;
+}
+.genre-tag em {
+  font-style: normal;
+  opacity: 0.65;
+  margin-left: 3px;
+  font-size: 11px;
+}
+.tag-tag {
+  padding: 5px 10px;
+  border: 1px solid rgba(138, 90, 43, 0.3);
+  border-radius: 999px;
+  background: rgba(138, 90, 43, 0.08);
+  font-size: 12px;
+  color: #8a5a2b;
 }
 
 .source-note {

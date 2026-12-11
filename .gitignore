@@ -36,6 +36,11 @@ Thumbs.db
 .tmp-chrome*/
 .tmp_*.png
 .tmp_*.mjs
+# 本地构建校验 / 数据备份
+.dist_verify*/
+.bak_graph/
+*.bak-*
+tools/_backup_*/
 
 # WorkBuddy local data
 .workbuddy/
