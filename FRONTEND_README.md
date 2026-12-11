@@ -23,7 +23,7 @@ npm -v
 在终端中进入项目目录，即 `package.json` 所在目录：
 
 ```bash
-cd "D:\知识图谱课程项目\poetry-kg-frontend"
+cd "D:\知识图谱课程项目\poetry-kg-frontend\frontend"
 ```
 
 安装项目依赖：
