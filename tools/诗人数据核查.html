@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诗人数据核查表 · 代表作与人物简介</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fffdf9; --ink:#2b2620; --sub:#7a7166;
+    --line:#e6ded1; --accent:#9a5b32; --accent-soft:#f3e6d8;
+    --classical:#4a7c59; --wiki:#4a6fa5; --none:#9a9086; --gmsh:#8a5a2b;
+    --shadow:0 1px 3px rgba(90,70,40,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:14px;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 80px}
+  h1{font-size:24px;font-weight:600;margin:0 0 6px;color:var(--accent)}
+  .lead{color:var(--sub);margin:0 0 24px;font-size:13px}
+
+  /* 来源说明 */
+  .sources{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .sources h2{font-size:16px;margin:0 0 12px;color:var(--ink)}
+  .src-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:7px 0;
+    border-bottom:1px dashed var(--line);font-size:13px}
+  .src-row:last-child{border-bottom:none}
+  .src-row .k{color:var(--accent);font-weight:600}
+  .src-row .v{color:var(--ink)}
+  .src-row .v code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:12px}
+  .note{margin-top:12px;font-size:12px;color:var(--sub);background:var(--accent-soft);
+    padding:10px 14px;border-radius:8px}
+
+  /* 统计 */
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 18px;min-width:130px;box-shadow:var(--shadow)}
+  .stat .num{font-size:22px;font-weight:600;color:var(--accent);line-height:1.2}
+  .stat .lbl{font-size:12px;color:var(--sub)}
+
+  /* 工具栏 */
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+    position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;
+    border-bottom:1px solid var(--line);margin-bottom:14px}
+  .toolbar input[type=text]{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;font-family:inherit;outline:none}
+  .toolbar input[type=text]:focus{border-color:var(--accent)}
+  .filters{display:flex;gap:6px}
+  .filters button{padding:8px 14px;border:1px solid var(--line);background:var(--card);
+    color:var(--sub);border-radius:9px;cursor:pointer;font-size:13px;font-family:inherit}
+  .filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .count{font-size:12px;color:var(--sub);margin-left:auto}
+
+  /* 列表 */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .head{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
+  .head:hover{background:#fbf8f2}
+  .thumb{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    background:var(--accent-soft);border:1px solid var(--line)}
+  .fallback{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;
+    align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-size:18px}
+  .who{min-width:0;flex:1}
+  .who .nm{font-size:15px;font-weight:600}
+  .who .id{font-size:11px;color:var(--sub);margin-left:8px;font-family:monospace}
+  .badge{font-size:11px;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:500}
+  .b-classical{background:#e6f0e8;color:var(--classical)}
+  .b-wikipedia{background:#e6edf7;color:var(--wiki)}
+  .b-none{background:#efece7;color:var(--none)}
+  .b-gmsh{background:#f3e6d8;color:var(--gmsh)}
+  .genre{display:inline-block;background:#eef3ea;color:#4a7c59;font-size:12px;padding:2px 8px;border-radius:10px;margin:2px 4px 0 0}
+  .ptag{display:inline-block;background:#f6efe3;color:#8a5a2b;font-size:12px;padding:2px 8px;border-radius:10px;margin:2px 4px 0 0}
+  .chev{color:var(--sub);font-size:12px;transition:transform .2s}
+  .item.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+  .item.open .body{display:block}
+  .field{margin-top:14px}
+  .field .lab{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:5px}
+  .field .txt{font-size:13px;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    background:#faf7f1;padding:10px 13px;border-radius:8px;border:1px solid var(--line)}
+  .works{display:flex;flex-wrap:wrap;gap:6px}
+  .work{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:6px}
+  .empty{text-align:center;color:var(--sub);padding:50px;font-size:14px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>诗人数据核查表</h1>
+  <p class="lead">核查前端「人物小卡」中的 <b>人物简介</b>（详情弹窗）与 <b>代表作</b>（详情弹窗）字段。数据取自项目构建产物 <code>public/data/poets/detail-*.json</code>，共 2573 条。</p>
+
+  <div class="sources">
+    <h2>这两个字段的数据源</h2>
+    <div class="src-row"><div class="k">人物简介 <code>life</code></div><div class="v">凡古墨书有生平的诗人，一律采用 <b>古墨书</b>（gmsh.org.cn）白话传（来源标记为 gmsh，完整原文存 <code>gmshLifeRaw</code>）；古墨书无生平者保留 <b>维基百科</b>白话传（wikipedia）或《全唐诗》小传原文（classical）。由 <code>tools/refresh_detail_life_gmsh.py</code> 统一替换，文本已去除诗评附录、全角数字转半角。构建脚本 <code>tools/build_dataset.py</code> 的 <code>pick_bio()</code> 与 <code>normalize_life_years()</code> 负责基础数据。</div></div>
+    <div class="src-row"><div class="k">代表作 <code>majorWorks</code></div><div class="v">优先取 <b>《唐诗三百首》</b>（chinese-poetry, MIT）中该作者的诗题（权威经典选本）；不足 3 首时，用 OpenQTS 作者元数据 <code>notable_works</code> 中的中文条目补，仍不足则取该作者作品列表中靠前的诗题，最多 8 首。见 <code>build_dataset.py</code> 第 286–304 行。</div></div>
+    <div class="src-row"><div class="k">卡片简介 <code>summary</code></div><div class="v">是古墨书生平的截断版（前 60 字，由 <code>tools/refresh_summary_gmsh.py</code> 生成），只显示在诗人小卡上并两行截断+省略号；完整 <code>life</code> 显示在详情弹窗「人物简介」区。详情弹窗头部只保留字号、籍贯、生卒年、朝代时期等元信息，不再重复显示简介片段。</div></div>
+    <div class="src-row"><div class="k">原始数据源文件</div><div class="v"><code>D:\知识图谱课程项目\_data_probe\</code> 下的 <code>authors.json</code>（OpenQTS 作者元数据）、<code>all_poems.json</code>（全唐诗）、<code>tang300.json</code>（唐诗三百首），可直接用文本编辑器或 Python 浏览。</div></div>
+    <div class="note">筛选说明：<b> gmsh</b> = 古墨书白话传（1473 位，凡古墨书有生平者优先采用，原文存 <code>gmshLifeRaw</code>）；<b> wikipedia</b> = 维基百科白话传（古墨书无生平者保留）；<b> classical</b> = 《全唐诗》小传原文；<b> 无传</b> = 所有数据源都无生平。体裁分布、诗词题材标签来自古墨书。<code>tools/gmsh_*.json</code> 为原始抓取数据，<code>tools/refresh_detail_life_gmsh.py</code> / <code>tools/refresh_summary_gmsh.py</code> 为生平与卡片简介的统一替换脚本。</div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="搜索诗人姓名或 ID，如 李白 / P0002">
+    <div class="filters">
+      <button data-f="all" class="active">全部</button>
+      <button data-f="classical">全唐诗小传</button>
+      <button data-f="wikipedia">维基白话传</button>
+      <button data-f="gmsh">古墨书白话传</button>
+      <button data-f="none">无传记</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<script src="verify_data.js"></script>
+<script>
+  var DATA = window.POET_VERIFY_DATA || [];
+  var filter = 'all';
+  var $ = function(id){ return document.getElementById(id); };
+
+  // 统计
+  var cnt = { classical:0, wikipedia:0, gmsh:0, none:0 };
+  DATA.forEach(function(r){ cnt[r.bioSource] = (cnt[r.bioSource]||0)+1; });
+  var withWorks = DATA.filter(function(r){ return r.majorWorks && r.majorWorks.length; }).length;
+  var withGenres = DATA.filter(function(r){ return r.genres && r.genres.length; }).length;
+  $('stats').innerHTML =
+    stat(DATA.length,'诗人总数') + stat(cnt.wikipedia,'维基白话传') +
+    stat(cnt.gmsh,'古墨书白话传') + stat(cnt.classical,'全唐诗小传') +
+    stat(cnt.none,'无传记') + stat(withGenres,'有体裁') + stat(withWorks,'有代表作');
+  function stat(n,l){ return '<div class="stat"><div class="num">'+n+'</div><div class="lbl">'+l+'</div></div>'; }
+
+  function avatarSrc(r){
+    // avatar 形如 /avatars/P0002.jpg，本页在 tools/ 下，需映射到 ../public/avatars/...
+    if (r.avatar) return '../public' + r.avatar;
+    return null;
+  }
+  function badge(src){
+    if (src==='classical') return '<span class="badge b-classical">全唐诗小传</span>';
+    if (src==='wikipedia') return '<span class="badge b-wikipedia">维基白话传</span>';
+    if (src==='gmsh') return '<span class="badge b-gmsh">古墨书白话传</span>';
+    return '<span class="badge b-none">无传记</span>';
+  }
+  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function render(){
+    var q = $('q').value.trim().toLowerCase();
+    var shown = DATA.filter(function(r){
+      if (filter!=='all' && r.bioSource!==filter) return false;
+      if (q && r.name.toLowerCase().indexOf(q)<0 && r.id.toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    $('count').textContent = '显示 '+shown.length+' / '+DATA.length+' 位';
+    if (!shown.length){ $('list').innerHTML='<div class="empty">没有匹配的诗人</div>'; return; }
+    var html = shown.map(function(r){
+      var av = avatarSrc(r);
+      var thumb = av
+        ? '<img class="thumb" src="'+av+'" alt="" onerror="this.outerHTML=\'<div class=fallback>'+esc(r.name.slice(0,1))+'</div>\'">'
+        : '<div class="fallback">'+esc(r.name.slice(0,1))+'</div>';
+      var works = (r.majorWorks||[]).map(function(w){ return '<span class="work">'+esc(w)+'</span>'; }).join('');
+      var lifeBlock = r.life
+        ? '<div class="field"><div class="lab">人物简介（life · '+r.bioSource+'）</div><div class="txt">'+esc(r.life)+'</div></div>'
+        : '<div class="field"><div class="lab">人物简介</div><div class="txt" style="color:var(--sub)">— 无传记数据 —</div></div>';
+      var workBlock = works
+        ? '<div class="field"><div class="lab">代表作（majorWorks · '+r.majorWorks.length+' 首）</div><div class="works">'+works+'</div></div>'
+        : '<div class="field"><div class="lab">代表作</div><div class="txt" style="color:var(--sub)">— 无 —</div></div>';
+      var genreBlock = (r.genres&&r.genres.length)
+        ? '<div class="field"><div class="lab">体裁分布（genres · 古墨书）</div><div>'+r.genres.map(function(g){return '<span class="genre">'+esc(g.name)+' '+g.count+'</span>';}).join('')+'</div></div>' : '';
+      var tagBlock = (r.poemTags&&r.poemTags.length)
+        ? '<div class="field"><div class="lab">诗词题材标签（poemTags · 古墨书）</div><div>'+r.poemTags.map(function(t){return '<span class="ptag">'+esc(t)+'</span>';}).join('')+'</div></div>' : '';
+      return '<div class="item">'
+        + '<div class="head" onclick="this.parentNode.classList.toggle(\'open\')">'
+        + thumb
+        + '<div class="who"><span class="nm">'+esc(r.name)+'</span><span class="id">'+r.id+'</span></div>'
+        + badge(r.bioSource)
+        + '<span class="chev">▶</span></div>'
+        + '<div class="body">'+lifeBlock+workBlock+genreBlock+tagBlock+'</div></div>';
+    }).join('');
+    $('list').innerHTML = html;
+  }
+
+  $('q').addEventListener('input', render);
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filters button').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      filter = b.getAttribute('data-f');
+      render();
+    });
+  });
+  render();
+</script>
+</body>
+</html>

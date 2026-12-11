@@ -65,7 +65,8 @@ export async function fetchGraph(viewType = 'all', focusId = null) {
         if (l.target === focusId) related.add(l.source)
       })
       return Promise.resolve({
-        nodes: poetNodes.filter(n => related.has(n.id)),
+        // 浅拷贝节点：图谱渲染时会把加载失败的头像 avatar 置空，不能污染源数据
+        nodes: poetNodes.filter(n => related.has(n.id)).map(n => ({ ...n })),
         links: poetLinks.filter(l => related.has(l.source) && related.has(l.target)),
         categories: POET_CATEGORIES,
         focused: true
@@ -74,7 +75,7 @@ export async function fetchGraph(viewType = 'all', focusId = null) {
 
     // 未指定焦点，或该诗人尚未收录关系数据时，展示完整诗人图谱
     return Promise.resolve({
-      nodes: poetNodes,
+      nodes: poetNodes.map(n => ({ ...n })),
       links: poetLinks,
       categories: POET_CATEGORIES,
       focused: false
@@ -165,10 +166,25 @@ export async function askQuestion(question) {
  */
 export async function fetchPoetDetail(node) {
   if (node.label !== 'Poet') {
-    return Promise.resolve({ bio: null, relations: [] })
+    return { bio: null, life: null, bioSource: null, relations: [] }
   }
 
-  const bio = poetGraphBios[node.id] || poetDetails[node.id]?.bio || null
+  // 完整人物简介来自本地详情分片（古墨书 / 维基等真实数据），按需加载
+  const { loadPoetDetail } = await import('./poets.js')
+  let full = null
+  try {
+    full = await loadPoetDetail(node.id)
+  } catch (e) {
+    full = null
+  }
+  const life = full?.life || null
+  // 详情分片里 bio 通常是 life 的开头，两者内容重复；
+  // 有完整生平时不展示 bio，避免小卡里同一段文字出现两遍。
+  // 无生平时回退到手写简介（poetGraphBios）作为兜底。
+  const bio = life
+    ? null
+    : (full?.bio || poetGraphBios[node.id] || poetDetails[node.id]?.bio || null)
+  const bioSource = full?.bioSource || null
   const relations = poetLinks
     .filter(l => l.source === node.id || l.target === node.id)
     .map(l => {
@@ -177,11 +193,11 @@ export async function fetchPoetDetail(node) {
       return { type: l.value, target: other?.name || otherId }
     })
 
-  return Promise.resolve({ bio, relations })
+  return { bio, life, bioSource, relations }
 }
 
 /**
- * 查询诗人完整详情（人物生平、主要成就、艺术特点、主要作品）
+ * 查询诗人完整详情（人物简介、主要成就、艺术特点、主要作品）
  * @param {string} id - 诗人节点 id，例如 p1
  * @returns {Promise<Object|null>}
  */

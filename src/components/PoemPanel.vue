@@ -5,6 +5,7 @@ defineProps({
   loading: { type: Boolean, default: false },
   mode: { type: String, default: 'poem' },
   poetBio: { type: String, default: null },
+  poetLife: { type: String, default: null },
   relations: { type: Array, default: () => [] }
 })
 </script>
@@ -24,9 +25,14 @@ defineProps({
 
       <p v-if="loading" class="hint">加载中...</p>
 
-      <!-- 诗人图谱视图：简介 + 关系列表 -->
+      <!-- 诗人图谱视图：简介 + 人物简介 + 关系列表 -->
       <template v-else-if="mode === 'poet'">
         <p v-if="poetBio" class="bio">{{ poetBio }}</p>
+
+        <template v-if="poetLife">
+          <div class="section-label">人物简介</div>
+          <p class="poet-life">{{ poetLife }}</p>
+        </template>
 
         <div class="section-label">关联关系</div>
         <p v-if="relations.length === 0" class="hint">暂无关联</p>
@@ -106,6 +112,14 @@ defineProps({
   font-size: 13px;
   line-height: 1.9;
   margin-bottom: 20px;
+}
+
+.poet-life {
+  font-size: 13px;
+  line-height: 1.95;
+  margin-bottom: 20px;
+  color: var(--foreground);
+  text-align: justify;
 }
 
 .section-label {

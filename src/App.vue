@@ -14,6 +14,7 @@ const selectedNode = ref(null)
 const poems = ref([])
 const loading = ref(false)
 const poetBio = ref(null)
+const poetLife = ref(null)
 const relations = ref([])
 const focusPoetId = ref(null)
 
@@ -38,6 +39,7 @@ function changeView(key) {
   selectedNode.value = null
   poems.value = []
   poetBio.value = null
+  poetLife.value = null
   relations.value = []
   focusPoetId.value = null
 }
@@ -52,6 +54,7 @@ async function handleNodeClick(node) {
   if (currentView.value === 'poet-graph') {
     const detail = await fetchPoetDetail(node)
     poetBio.value = detail.bio
+    poetLife.value = detail.life
     relations.value = detail.relations
   } else {
     poems.value = await fetchPoemsByNode(node)
@@ -69,6 +72,7 @@ function goPoetGraph(poet) {
   focusPoetId.value = poet?.id || null
   selectedNode.value = null
   poetBio.value = null
+  poetLife.value = null
   relations.value = []
 }
 
@@ -84,6 +88,7 @@ function clearFocus() {
   focusPoetId.value = null
   selectedNode.value = null
   poetBio.value = null
+  poetLife.value = null
   relations.value = []
 }
 
@@ -138,6 +143,7 @@ function showQAPoem(poem) {
           :loading="loading"
           :mode="currentView === 'poet-graph' ? 'poet' : 'poem'"
           :poet-bio="poetBio"
+          :poet-life="poetLife"
           :relations="relations"
         />
       </div>
