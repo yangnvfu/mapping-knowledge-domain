@@ -1,0 +1,22 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!/poetry/.env
+
+# Dependencies and generated files
+.venv/
+venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+*.dump
+*.graphml
+
+# Editor files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
