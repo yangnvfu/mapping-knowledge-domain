@@ -1,0 +1,16 @@
+{
+  "source": "byj233/ChinesePoetryLibrary (唐)",
+  "license": "MPL-2.0 / 仅学习用途，二次开发需开源",
+  "target_total": 64424,
+  "pool_total": 55000,
+  "matched": 57134,
+  "with_content": 56856,
+  "coverage_pct": 88.68,
+  "match_types": {
+    "正文精确": 43640,
+    "未匹配": 7290,
+    "标题作者+前缀": 12004,
+    "前缀15+长度校正": 1490
+  },
+  "newly_added_app": 39689
+}

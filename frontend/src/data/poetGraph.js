@@ -3,10 +3,12 @@
  *
  * 节点 id 直接复用诗人库 poets-index.json 的真实 id（如 P0002），
  * 这样从诗人卡片点「知识图谱」时聚焦才能命中对应节点。
- * 维护几十位著名唐代诗人的关系：好友 / 兄弟 / 同流派 / 祖籍 / 擅长体裁 / 涉题材。
- * 体裁与题材来自国学荟萃数据（详情分片 genres / poemTags），全为唐代诗人故不设朝代实体。
+ * 维护几十位著名唐代诗人的关系：好友 / 兄弟 / 同流派 / 祖籍 / 擅长体裁 / 涉题材等。
+ * 体裁与标签来自国学荟萃数据（详情分片 genres / poemTags），全为唐代诗人故不设朝代实体。
  * 体裁为格律形式（五/七言律绝）与乐府体（相和歌辞等曲调名已归一为「乐府」）；
- * 题材单独成类，与流派同义时两条边都保留（流派=群体归属，题材=写作内容）。
+ * 标签节点按诗人小卡的语义分层（poem_tag_taxonomy）分别归入
+ * 题材 / 地名名胜 / 时令天象 / 节日民俗 / 植物花卉 / 动物 / 情感主题 / 表达方式 等类别，
+ * 不再把节气、地名混在「题材」里。
  */
 
 export const POET_CATEGORIES = [
@@ -34,6 +36,46 @@ export const POET_CATEGORIES = [
     "name": "题材",
     "key": "Theme",
     "color": "#4d9fb5"
+  },
+  {
+    "name": "表达方式",
+    "key": "Expression",
+    "color": "#7f9e7a"
+  },
+  {
+    "name": "时令天象",
+    "key": "Season",
+    "color": "#6ba3c7"
+  },
+  {
+    "name": "节日民俗",
+    "key": "Festival",
+    "color": "#c78f6b"
+  },
+  {
+    "name": "植物花卉",
+    "key": "Plant",
+    "color": "#7aa86b"
+  },
+  {
+    "name": "动物",
+    "key": "Animal",
+    "color": "#b58f5a"
+  },
+  {
+    "name": "地名名胜",
+    "key": "Place",
+    "color": "#6b8f9c"
+  },
+  {
+    "name": "情感主题",
+    "key": "Emotion",
+    "color": "#c07b8f"
+  },
+  {
+    "name": "生活场景",
+    "key": "Life",
+    "color": "#8f9e6b"
   }
 ]
 
@@ -572,247 +614,288 @@ export const poetNodes = [
     "id": "t1",
     "name": "送别诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t2",
-    "name": "春天",
+    "name": "咏物诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t3",
-    "name": "咏物诗",
+    "name": "边塞诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t4",
-    "name": "长安",
+    "name": "赠别诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t5",
-    "name": "秋天",
+    "name": "山水诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t6",
-    "name": "边塞诗",
+    "name": "哲理诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t7",
-    "name": "赠别诗",
+    "name": "思乡诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t8",
-    "name": "离别",
+    "name": "山水田园诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t9",
-    "name": "山水诗",
+    "name": "田园诗",
     "label": "Theme",
-    "category": 4
+    "category": 4,
+    "tag": true
   },
   {
     "id": "t10",
-    "name": "重阳节",
-    "label": "Theme",
-    "category": 4
+    "name": "借景抒情",
+    "label": "Expression",
+    "category": 5,
+    "tag": true
   },
   {
     "id": "t11",
-    "name": "寒食节",
-    "label": "Theme",
-    "category": 4
+    "name": "抒情诗",
+    "label": "Expression",
+    "category": 5,
+    "tag": true
   },
   {
     "id": "t12",
-    "name": "生病",
-    "label": "Theme",
-    "category": 4
+    "name": "春天",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t13",
-    "name": "借景抒情",
-    "label": "Theme",
-    "category": 4
+    "name": "秋天",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t14",
-    "name": "哲理诗",
-    "label": "Theme",
-    "category": 4
+    "name": "月亮",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t15",
-    "name": "月亮",
-    "label": "Theme",
-    "category": 4
+    "name": "早秋",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t16",
-    "name": "战争",
-    "label": "Theme",
-    "category": 4
+    "name": "冬天",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t17",
-    "name": "思乡诗",
-    "label": "Theme",
-    "category": 4
+    "name": "雨",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t18",
-    "name": "鹤",
-    "label": "Theme",
-    "category": 4
+    "name": "雨后",
+    "label": "Season",
+    "category": 6,
+    "tag": true
   },
   {
     "id": "t19",
-    "name": "早秋",
-    "label": "Theme",
-    "category": 4
+    "name": "重阳节",
+    "label": "Festival",
+    "category": 7,
+    "tag": true
   },
   {
     "id": "t20",
-    "name": "马",
-    "label": "Theme",
-    "category": 4
+    "name": "寒食节",
+    "label": "Festival",
+    "category": 7,
+    "tag": true
   },
   {
     "id": "t21",
-    "name": "山水田园诗",
-    "label": "Theme",
-    "category": 4
+    "name": "春节",
+    "label": "Festival",
+    "category": 7,
+    "tag": true
   },
   {
     "id": "t22",
-    "name": "春节",
-    "label": "Theme",
-    "category": 4
+    "name": "上巳",
+    "label": "Festival",
+    "category": 7,
+    "tag": true
   },
   {
     "id": "t23",
     "name": "牡丹",
-    "label": "Theme",
-    "category": 4
+    "label": "Plant",
+    "category": 8,
+    "tag": true
   },
   {
     "id": "t24",
-    "name": "冬天",
-    "label": "Theme",
-    "category": 4
+    "name": "竹子",
+    "label": "Plant",
+    "category": 8,
+    "tag": true
   },
   {
     "id": "t25",
-    "name": "华山",
-    "label": "Theme",
-    "category": 4
+    "name": "芙蓉花",
+    "label": "Plant",
+    "category": 8,
+    "tag": true
   },
   {
     "id": "t26",
-    "name": "雨",
-    "label": "Theme",
-    "category": 4
+    "name": "鹤",
+    "label": "Animal",
+    "category": 9,
+    "tag": true
   },
   {
     "id": "t27",
-    "name": "田园诗",
-    "label": "Theme",
-    "category": 4
+    "name": "马",
+    "label": "Animal",
+    "category": 9,
+    "tag": true
   },
   {
     "id": "t28",
-    "name": "抒情诗",
-    "label": "Theme",
-    "category": 4
+    "name": "长安",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t29",
-    "name": "庐山",
-    "label": "Theme",
-    "category": 4
+    "name": "华山",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t30",
-    "name": "竹子",
-    "label": "Theme",
-    "category": 4
+    "name": "庐山",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t31",
-    "name": "雨后",
-    "label": "Theme",
-    "category": 4
+    "name": "潼关",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t32",
-    "name": "潼关",
-    "label": "Theme",
-    "category": 4
+    "name": "终南山",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t33",
-    "name": "终南山",
-    "label": "Theme",
-    "category": 4
+    "name": "长江",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t34",
-    "name": "长江",
-    "label": "Theme",
-    "category": 4
+    "name": "龙门",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t35",
-    "name": "壮志难酬",
-    "label": "Theme",
-    "category": 4
+    "name": "幽州",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t36",
-    "name": "芙蓉花",
-    "label": "Theme",
-    "category": 4
+    "name": "华清宫",
+    "label": "Place",
+    "category": 10,
+    "tag": true
   },
   {
     "id": "t37",
-    "name": "龙门",
-    "label": "Theme",
-    "category": 4
+    "name": "离别",
+    "label": "Emotion",
+    "category": 11,
+    "tag": true
   },
   {
     "id": "t38",
-    "name": "上巳",
-    "label": "Theme",
-    "category": 4
+    "name": "壮志难酬",
+    "label": "Emotion",
+    "category": 11,
+    "tag": true
   },
   {
     "id": "t39",
-    "name": "春游",
-    "label": "Theme",
-    "category": 4
+    "name": "生病",
+    "label": "Life",
+    "category": 12,
+    "tag": true
   },
   {
     "id": "t40",
-    "name": "幽州",
-    "label": "Theme",
-    "category": 4
+    "name": "战争",
+    "label": "Life",
+    "category": 12,
+    "tag": true
   },
   {
     "id": "t41",
-    "name": "华清宫",
-    "label": "Theme",
-    "category": 4
+    "name": "春游",
+    "label": "Life",
+    "category": 12,
+    "tag": true
   }
 ]
 
@@ -1933,17 +2016,12 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
+    "source": "P0002",
+    "target": "t2",
+    "value": "涉题材"
+  },
+  {
     "source": "P0001",
-    "target": "t2",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0025",
-    "target": "t2",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
     "target": "t2",
     "value": "涉题材"
   },
@@ -1953,22 +2031,22 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
+    "source": "P0065",
+    "target": "t2",
+    "value": "涉题材"
+  },
+  {
     "source": "P0019",
     "target": "t2",
     "value": "涉题材"
   },
   {
-    "source": "P0020",
+    "source": "P0049",
     "target": "t2",
     "value": "涉题材"
   },
   {
-    "source": "P0042",
-    "target": "t2",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0140",
+    "source": "P0092",
     "target": "t2",
     "value": "涉题材"
   },
@@ -1988,7 +2066,7 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
-    "source": "P0103",
+    "source": "P0085",
     "target": "t2",
     "value": "涉题材"
   },
@@ -2003,52 +2081,22 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
-    "source": "P0033",
+    "source": "P0014",
     "target": "t2",
     "value": "涉题材"
   },
   {
-    "source": "P0010",
+    "source": "P0015",
     "target": "t2",
     "value": "涉题材"
   },
   {
-    "source": "P0691",
+    "source": "P0032",
     "target": "t2",
     "value": "涉题材"
   },
   {
-    "source": "P0074",
-    "target": "t2",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0070",
-    "target": "t2",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0002",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0001",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0003",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0065",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0019",
+    "source": "P0025",
     "target": "t3",
     "value": "涉题材"
   },
@@ -2058,22 +2106,37 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
+    "source": "P0021",
+    "target": "t3",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0060",
+    "target": "t3",
+    "value": "涉题材"
+  },
+  {
     "source": "P0092",
     "target": "t3",
     "value": "涉题材"
   },
   {
-    "source": "P0009",
+    "source": "P0140",
     "target": "t3",
     "value": "涉题材"
   },
   {
-    "source": "P0052",
+    "source": "P0145",
     "target": "t3",
     "value": "涉题材"
   },
   {
-    "source": "P0245",
+    "source": "P0193",
+    "target": "t3",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0095",
     "target": "t3",
     "value": "涉题材"
   },
@@ -2083,22 +2146,7 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
-    "source": "P0008",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0028",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0014",
-    "target": "t3",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0015",
+    "source": "P0064",
     "target": "t3",
     "value": "涉题材"
   },
@@ -2108,32 +2156,32 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
-    "source": "P0000",
+    "source": "P0002",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0020",
+    "source": "P0003",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0021",
+    "source": "P0049",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0140",
+    "source": "P0418",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0009",
+    "source": "P0091",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0145",
+    "source": "P0103",
     "target": "t4",
     "value": "涉题材"
   },
@@ -2143,48 +2191,18 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
+    "source": "P0085",
+    "target": "t4",
+    "value": "涉题材"
+  },
+  {
     "source": "P0011",
     "target": "t4",
     "value": "涉题材"
   },
   {
-    "source": "P0033",
+    "source": "P0074",
     "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0036",
-    "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0015",
-    "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0012",
-    "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0032",
-    "target": "t4",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0002",
-    "target": "t5",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0001",
-    "target": "t5",
     "value": "涉题材"
   },
   {
@@ -2193,919 +2211,989 @@ export const poetLinks = [
     "value": "涉题材"
   },
   {
-    "source": "P0003",
+    "source": "P0045",
     "target": "t5",
     "value": "涉题材"
   },
   {
-    "source": "P0042",
+    "source": "P0065",
     "target": "t5",
     "value": "涉题材"
+  },
+  {
+    "source": "P0418",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0140",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0009",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0216",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0052",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0193",
+    "target": "t5",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0003",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0019",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0418",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0216",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0052",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0691",
+    "target": "t6",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0001",
+    "target": "t7",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0045",
+    "target": "t7",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0193",
+    "target": "t7",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0033",
+    "target": "t7",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0157",
+    "target": "t7",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0025",
+    "target": "t8",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0045",
+    "target": "t8",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0065",
+    "target": "t8",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0140",
+    "target": "t8",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0025",
+    "target": "t9",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0052",
+    "target": "t9",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0010",
+    "target": "t9",
+    "value": "涉题材"
+  },
+  {
+    "source": "P0065",
+    "target": "t10",
+    "value": "用"
+  },
+  {
+    "source": "P0060",
+    "target": "t10",
+    "value": "用"
+  },
+  {
+    "source": "P0092",
+    "target": "t10",
+    "value": "用"
+  },
+  {
+    "source": "P0091",
+    "target": "t10",
+    "value": "用"
   },
   {
     "source": "P0103",
-    "target": "t5",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0008",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t10",
+    "value": "用"
   },
   {
     "source": "P0011",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t10",
+    "value": "用"
+  },
+  {
+    "source": "P0014",
+    "target": "t10",
+    "value": "用"
+  },
+  {
+    "source": "P0025",
+    "target": "t11",
+    "value": "用"
+  },
+  {
+    "source": "P0045",
+    "target": "t11",
+    "value": "用"
+  },
+  {
+    "source": "P0145",
+    "target": "t11",
+    "value": "用"
+  },
+  {
+    "source": "P0008",
+    "target": "t11",
+    "value": "用"
+  },
+  {
+    "source": "P0001",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0025",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0000",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0003",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0019",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0020",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0042",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0140",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0009",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0052",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0245",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0103",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0008",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0028",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0033",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0010",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0691",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0074",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0070",
+    "target": "t12",
+    "value": "写时令"
+  },
+  {
+    "source": "P0002",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0001",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0025",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0003",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0042",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0103",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0008",
+    "target": "t13",
+    "value": "写时令"
+  },
+  {
+    "source": "P0011",
+    "target": "t13",
+    "value": "写时令"
   },
   {
     "source": "P0017",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t13",
+    "value": "写时令"
   },
   {
     "source": "P0157",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t13",
+    "value": "写时令"
   },
   {
     "source": "P0036",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t13",
+    "value": "写时令"
   },
   {
     "source": "P0074",
-    "target": "t5",
-    "value": "涉题材"
+    "target": "t13",
+    "value": "写时令"
   },
   {
-    "source": "P0025",
-    "target": "t6",
-    "value": "涉题材"
+    "source": "P0002",
+    "target": "t14",
+    "value": "写时令"
   },
   {
-    "source": "P0049",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0021",
-    "target": "t6",
-    "value": "涉题材"
+    "source": "P0001",
+    "target": "t14",
+    "value": "写时令"
   },
   {
     "source": "P0060",
-    "target": "t6",
-    "value": "涉题材"
+    "target": "t14",
+    "value": "写时令"
   },
   {
-    "source": "P0092",
-    "target": "t6",
-    "value": "涉题材"
+    "source": "P0028",
+    "target": "t14",
+    "value": "写时令"
   },
   {
-    "source": "P0140",
-    "target": "t6",
-    "value": "涉题材"
+    "source": "P0691",
+    "target": "t14",
+    "value": "写时令"
   },
   {
-    "source": "P0145",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0193",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0095",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0085",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0064",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0032",
-    "target": "t6",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0002",
-    "target": "t7",
-    "value": "涉题材"
+    "source": "P0000",
+    "target": "t15",
+    "value": "写时令"
   },
   {
     "source": "P0003",
-    "target": "t7",
-    "value": "涉题材"
+    "target": "t15",
+    "value": "写时令"
   },
   {
-    "source": "P0049",
-    "target": "t7",
-    "value": "涉题材"
+    "source": "P0021",
+    "target": "t15",
+    "value": "写时令"
   },
   {
-    "source": "P0418",
-    "target": "t7",
-    "value": "涉题材"
+    "source": "P0015",
+    "target": "t15",
+    "value": "写时令"
   },
   {
-    "source": "P0091",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0103",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0095",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0085",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0011",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0074",
-    "target": "t7",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0002",
-    "target": "t8",
-    "value": "涉题材"
+    "source": "P0032",
+    "target": "t15",
+    "value": "写时令"
   },
   {
     "source": "P0020",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0049",
-    "target": "t8",
-    "value": "涉题材"
+    "target": "t16",
+    "value": "写时令"
   },
   {
     "source": "P0021",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0060",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0092",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0691",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0015",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0064",
-    "target": "t8",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0025",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0045",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0065",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0418",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0140",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0009",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0216",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0052",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0193",
-    "target": "t9",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0045",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0049",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0009",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0103",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0440",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0014",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0064",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0012",
-    "target": "t10",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0060",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0009",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0028",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0015",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0074",
-    "target": "t11",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0091",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0036",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0064",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0070",
-    "target": "t12",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0065",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0060",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0092",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0091",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0103",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0011",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0014",
-    "target": "t13",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0003",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0019",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0418",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0216",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0052",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0691",
-    "target": "t14",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0002",
-    "target": "t15",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0001",
-    "target": "t15",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0060",
-    "target": "t15",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0028",
-    "target": "t15",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0691",
-    "target": "t15",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0001",
     "target": "t16",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0042",
-    "target": "t16",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0060",
-    "target": "t16",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0193",
-    "target": "t16",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0095",
-    "target": "t16",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0001",
-    "target": "t17",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0045",
-    "target": "t17",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0193",
-    "target": "t17",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0033",
-    "target": "t17",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0157",
-    "target": "t17",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
-    "target": "t18",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t18",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0023",
-    "target": "t18",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t18",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0012",
-    "target": "t18",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
-    "target": "t19",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0003",
-    "target": "t19",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0021",
-    "target": "t19",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0015",
-    "target": "t19",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0032",
-    "target": "t19",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0042",
-    "target": "t20",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0021",
-    "target": "t20",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0193",
-    "target": "t20",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0095",
-    "target": "t20",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0157",
-    "target": "t20",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0025",
-    "target": "t21",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0045",
-    "target": "t21",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0065",
-    "target": "t21",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0140",
-    "target": "t21",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0045",
-    "target": "t22",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0019",
-    "target": "t22",
-    "value": "涉题材"
+    "value": "写时令"
   },
   {
     "source": "P0085",
-    "target": "t22",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0032",
-    "target": "t22",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t23",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0003",
-    "target": "t23",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0028",
-    "target": "t23",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t23",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0020",
-    "target": "t24",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0021",
-    "target": "t24",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0085",
-    "target": "t24",
-    "value": "涉题材"
+    "target": "t16",
+    "value": "写时令"
   },
   {
     "source": "P0036",
-    "target": "t24",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0023",
-    "target": "t25",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0440",
-    "target": "t25",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0064",
-    "target": "t25",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0012",
-    "target": "t25",
-    "value": "涉题材"
+    "target": "t16",
+    "value": "写时令"
   },
   {
     "source": "P0001",
-    "target": "t26",
-    "value": "涉题材"
+    "target": "t17",
+    "value": "写时令"
   },
   {
     "source": "P0065",
-    "target": "t26",
-    "value": "涉题材"
+    "target": "t17",
+    "value": "写时令"
   },
   {
     "source": "P0008",
-    "target": "t26",
-    "value": "涉题材"
+    "target": "t17",
+    "value": "写时令"
   },
   {
-    "source": "P0025",
-    "target": "t27",
-    "value": "涉题材"
+    "source": "P0005",
+    "target": "t18",
+    "value": "写时令"
   },
   {
-    "source": "P0052",
-    "target": "t27",
-    "value": "涉题材"
+    "source": "P0023",
+    "target": "t18",
+    "value": "写时令"
   },
   {
-    "source": "P0010",
-    "target": "t27",
-    "value": "涉题材"
+    "source": "P0091",
+    "target": "t18",
+    "value": "写时令"
   },
   {
     "source": "P0045",
-    "target": "t28",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0145",
-    "target": "t28",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0008",
-    "target": "t28",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0000",
-    "target": "t29",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0020",
-    "target": "t29",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0052",
-    "target": "t29",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t30",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0023",
-    "target": "t30",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0011",
-    "target": "t30",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0005",
-    "target": "t31",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0023",
-    "target": "t31",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0091",
-    "target": "t31",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0019",
-    "target": "t32",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0021",
-    "target": "t32",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0145",
-    "target": "t32",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0020",
-    "target": "t33",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0216",
-    "target": "t33",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0012",
-    "target": "t33",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0023",
-    "target": "t34",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0091",
-    "target": "t34",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0691",
-    "target": "t34",
-    "value": "涉题材"
+    "target": "t19",
+    "value": "写节令"
   },
   {
     "source": "P0049",
-    "target": "t35",
-    "value": "涉题材"
+    "target": "t19",
+    "value": "写节令"
   },
   {
-    "source": "P0091",
-    "target": "t35",
-    "value": "涉题材"
+    "source": "P0009",
+    "target": "t19",
+    "value": "写节令"
   },
   {
-    "source": "P0011",
-    "target": "t35",
-    "value": "涉题材"
+    "source": "P0103",
+    "target": "t19",
+    "value": "写节令"
+  },
+  {
+    "source": "P0440",
+    "target": "t19",
+    "value": "写节令"
+  },
+  {
+    "source": "P0014",
+    "target": "t19",
+    "value": "写节令"
+  },
+  {
+    "source": "P0064",
+    "target": "t19",
+    "value": "写节令"
+  },
+  {
+    "source": "P0012",
+    "target": "t19",
+    "value": "写节令"
+  },
+  {
+    "source": "P0000",
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0005",
+    "target": "t20",
+    "value": "写节令"
   },
   {
     "source": "P0060",
-    "target": "t36",
-    "value": "涉题材"
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0009",
+    "target": "t20",
+    "value": "写节令"
   },
   {
     "source": "P0028",
-    "target": "t36",
-    "value": "涉题材"
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0010",
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0015",
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0074",
+    "target": "t20",
+    "value": "写节令"
+  },
+  {
+    "source": "P0045",
+    "target": "t21",
+    "value": "写节令"
+  },
+  {
+    "source": "P0019",
+    "target": "t21",
+    "value": "写节令"
+  },
+  {
+    "source": "P0085",
+    "target": "t21",
+    "value": "写节令"
+  },
+  {
+    "source": "P0032",
+    "target": "t21",
+    "value": "写节令"
+  },
+  {
+    "source": "P0145",
+    "target": "t22",
+    "value": "写节令"
+  },
+  {
+    "source": "P0103",
+    "target": "t22",
+    "value": "写节令"
+  },
+  {
+    "source": "P0032",
+    "target": "t22",
+    "value": "写节令"
+  },
+  {
+    "source": "P0005",
+    "target": "t23",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0003",
+    "target": "t23",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0028",
+    "target": "t23",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0010",
+    "target": "t23",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0005",
+    "target": "t24",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0023",
+    "target": "t24",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0011",
+    "target": "t24",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0060",
+    "target": "t25",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0028",
+    "target": "t25",
+    "value": "咏植物"
   },
   {
     "source": "P0088",
+    "target": "t25",
+    "value": "咏植物"
+  },
+  {
+    "source": "P0000",
+    "target": "t26",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0005",
+    "target": "t26",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0023",
+    "target": "t26",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0010",
+    "target": "t26",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0012",
+    "target": "t26",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0042",
+    "target": "t27",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0021",
+    "target": "t27",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0193",
+    "target": "t27",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0095",
+    "target": "t27",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0157",
+    "target": "t27",
+    "value": "咏动物"
+  },
+  {
+    "source": "P0000",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0020",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0021",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0140",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0009",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0145",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0095",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0011",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0033",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0010",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0036",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0015",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0012",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0032",
+    "target": "t28",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0023",
+    "target": "t29",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0440",
+    "target": "t29",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0064",
+    "target": "t29",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0012",
+    "target": "t29",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0000",
+    "target": "t30",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0020",
+    "target": "t30",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0052",
+    "target": "t30",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0019",
+    "target": "t31",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0021",
+    "target": "t31",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0145",
+    "target": "t31",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0020",
+    "target": "t32",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0216",
+    "target": "t32",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0012",
+    "target": "t32",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0023",
+    "target": "t33",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0091",
+    "target": "t33",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0691",
+    "target": "t33",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0092",
+    "target": "t34",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0009",
+    "target": "t34",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0014",
+    "target": "t34",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0095",
+    "target": "t35",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0064",
+    "target": "t35",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0074",
+    "target": "t35",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0011",
     "target": "t36",
-    "value": "涉题材"
+    "value": "涉地名"
+  },
+  {
+    "source": "P0010",
+    "target": "t36",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0032",
+    "target": "t36",
+    "value": "涉地名"
+  },
+  {
+    "source": "P0002",
+    "target": "t37",
+    "value": "写情"
+  },
+  {
+    "source": "P0020",
+    "target": "t37",
+    "value": "写情"
+  },
+  {
+    "source": "P0049",
+    "target": "t37",
+    "value": "写情"
+  },
+  {
+    "source": "P0021",
+    "target": "t37",
+    "value": "写情"
+  },
+  {
+    "source": "P0060",
+    "target": "t37",
+    "value": "写情"
   },
   {
     "source": "P0092",
     "target": "t37",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0009",
+    "source": "P0691",
     "target": "t37",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0014",
+    "source": "P0015",
     "target": "t37",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0145",
+    "source": "P0064",
+    "target": "t37",
+    "value": "写情"
+  },
+  {
+    "source": "P0049",
     "target": "t38",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0103",
+    "source": "P0091",
     "target": "t38",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0032",
+    "source": "P0011",
     "target": "t38",
-    "value": "涉题材"
+    "value": "写情"
   },
   {
-    "source": "P0103",
+    "source": "P0000",
     "target": "t39",
-    "value": "涉题材"
+    "value": "写生活"
   },
   {
-    "source": "P0032",
+    "source": "P0005",
     "target": "t39",
-    "value": "涉题材"
+    "value": "写生活"
+  },
+  {
+    "source": "P0091",
+    "target": "t39",
+    "value": "写生活"
+  },
+  {
+    "source": "P0010",
+    "target": "t39",
+    "value": "写生活"
+  },
+  {
+    "source": "P0036",
+    "target": "t39",
+    "value": "写生活"
+  },
+  {
+    "source": "P0064",
+    "target": "t39",
+    "value": "写生活"
   },
   {
     "source": "P0070",
     "target": "t39",
-    "value": "涉题材"
+    "value": "写生活"
+  },
+  {
+    "source": "P0001",
+    "target": "t40",
+    "value": "写生活"
+  },
+  {
+    "source": "P0042",
+    "target": "t40",
+    "value": "写生活"
+  },
+  {
+    "source": "P0060",
+    "target": "t40",
+    "value": "写生活"
+  },
+  {
+    "source": "P0193",
+    "target": "t40",
+    "value": "写生活"
   },
   {
     "source": "P0095",
     "target": "t40",
-    "value": "涉题材"
+    "value": "写生活"
   },
   {
-    "source": "P0064",
-    "target": "t40",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0074",
-    "target": "t40",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0011",
+    "source": "P0103",
     "target": "t41",
-    "value": "涉题材"
-  },
-  {
-    "source": "P0010",
-    "target": "t41",
-    "value": "涉题材"
+    "value": "写生活"
   },
   {
     "source": "P0032",
     "target": "t41",
-    "value": "涉题材"
+    "value": "写生活"
+  },
+  {
+    "source": "P0070",
+    "target": "t41",
+    "value": "写生活"
   }
 ]
 

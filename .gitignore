@@ -38,9 +38,16 @@ Thumbs.db
 .tmp_*.mjs
 # 本地构建校验 / 数据备份
 .dist_verify*/
+**/dist_verify/
+.build_check*/
 .bak_graph/
 *.bak-*
 tools/_backup_*/
+frontend/tools/_backup_*/
+tools/_appreciation_full.json
+frontend/tools/_shot_*.png
+# 不入库的原始大 CSV（可由 poems/ 下数据重建）
+poems_tang_final.csv
 
 # WorkBuddy local data
 .workbuddy/

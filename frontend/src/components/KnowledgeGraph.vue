@@ -124,7 +124,7 @@ async function prepareCircleAvatars(data) {
 function buildOption(data) {
   const titles = {
     all: ['古诗词知识图谱', '点击节点查看相关诗词'],
-    poet: ['诗人知识图谱', '好友 · 兄弟 · 同流派 · 祖籍'],
+    poet: ['诗人知识图谱', ''],
     poem: ['诗词知识图谱', '诗人 — 朝代 — 诗词 — 意象 — 题材（开题报告本体）']
   }
   let [title, subtitle] = titles[props.viewType] || titles.all
@@ -154,9 +154,19 @@ function buildOption(data) {
     legend: [
       {
         data: data.categories.map(c => c.name),
-        top: 20,
-        right: 20,
-        orient: 'vertical'
+        top: 16,
+        right: 16,
+        orient: 'vertical',
+        itemGap: 6,
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { fontSize: 11, color: '#4a3a2a' },
+        // 类别变多后图例变长，加一层浅底避免被图谱节点压住看不清
+        backgroundColor: 'rgba(247, 244, 238, 0.92)',
+        borderColor: 'rgba(138, 90, 43, 0.18)',
+        borderWidth: 1,
+        borderRadius: 6,
+        padding: [8, 10]
       }
     ],
     tooltip: {
@@ -184,9 +194,12 @@ function buildOption(data) {
             symbol: hasAvatar
               ? 'image://' + (n.circleAvatar || n.avatar)
               : 'circle',
+            // tag 为诗人图谱的标签节点（题材/地名/时令…），统一小一号避免喧宾夺主；
+            // 诗词图谱无此字段，节点尺寸维持原样
             symbolSize: hasAvatar
               ? 50
-              : (n.label === 'Poem' ? 34 : (n.label === 'Theme' ? 20 : (n.label === 'Genre' ? 24 : 26))),
+              : (n.tag ? 20
+                : (n.label === 'Poem' ? 34 : (n.label === 'Genre' ? 24 : 26))),
             categoryName: cat?.name,
             itemStyle: { color: cat?.color }
           }
@@ -208,7 +221,19 @@ function buildOption(data) {
           ...l,
           sourceName: data.nodes.find(n => n.id === l.source)?.name,
           targetName: data.nodes.find(n => n.id === l.target)?.name,
-          label: { show: true, formatter: l.value, fontSize: 10 }
+          // 边属性默认隐藏，仅 hover 节点/边时显示，避免整图标签堆叠杂乱
+          label: { show: false, formatter: l.value, fontSize: 10 },
+          emphasis: {
+            label: {
+              show: true,
+              formatter: l.value,
+              fontSize: 10,
+              color: '#4a3a2a',
+              backgroundColor: 'rgba(247,244,238,0.9)',
+              padding: [1, 3],
+              borderRadius: 3
+            }
+          }
         })),
         categories: data.categories.map(c => ({
           name: c.name,

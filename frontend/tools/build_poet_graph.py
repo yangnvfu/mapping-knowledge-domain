@@ -18,6 +18,11 @@
 import json
 import os
 import glob
+import sys
+import collections
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poem_tag_taxonomy as tx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_PATH = os.path.join(ROOT, 'public', 'data', 'poets-index.json')
@@ -38,14 +43,69 @@ POET_NAMES = [
 
 # ---------------------------------------------------------------------------
 # 2. 实体类别（删掉了朝代实体：全为唐代诗人，无区分度）
+#    前 4 类固定；标签类节点（题材/地名/时令…）的类别按实际出现动态追加，
+#    语义分类直接复用诗人小卡的 poem_tag_taxonomy，保证两处口径完全一致。
 # ---------------------------------------------------------------------------
-CATEGORIES = [
+BASE_CATEGORIES = [
     {'name': '诗人', 'key': 'Poet', 'color': '#e8834a'},
     {'name': '流派', 'key': 'School', 'color': '#7b6fb0'},
     {'name': '祖籍', 'key': 'Origin', 'color': '#4a8f6b'},
     {'name': '体裁', 'key': 'Genre', 'color': '#b07aa1'},
-    {'name': '题材', 'key': 'Theme', 'color': '#4d9fb5'},
 ]
+
+# 中文类别 -> 图谱类别 key / 颜色（与 poet_tag_taxonomy.CATEGORY_ORDER 对齐）
+LABEL_KEYS = {
+    '题材': 'Theme',
+    '载体': 'Carrier',
+    '表达方式': 'Expression',
+    '风格': 'Style',
+    '体式': 'Form',
+    '时令天象': 'Season',
+    '节日民俗': 'Festival',
+    '植物花卉': 'Plant',
+    '动物': 'Animal',
+    '地名名胜': 'Place',
+    '情感主题': 'Emotion',
+    '人物': 'Role',
+    '生活场景': 'Life',
+    '词牌': 'Cipai',
+    '其他': 'Tag',
+}
+LABEL_COLORS = {
+    '题材': '#4d9fb5',
+    '载体': '#9c8a6b',
+    '表达方式': '#7f9e7a',
+    '风格': '#b07aa1',
+    '体式': '#8f8fbf',
+    '时令天象': '#6ba3c7',
+    '节日民俗': '#c78f6b',
+    '植物花卉': '#7aa86b',
+    '动物': '#b58f5a',
+    '地名名胜': '#6b8f9c',
+    '情感主题': '#c07b8f',
+    '人物': '#a8805a',
+    '生活场景': '#8f9e6b',
+    '词牌': '#9b7bb0',
+    '其他': '#8a8a8a',
+}
+# 边上的关系词（hover 才显示）
+EDGE_VALUE = {
+    '题材': '涉题材',
+    '载体': '写于',
+    '表达方式': '用',
+    '风格': '属',
+    '体式': '用体',
+    '时令天象': '写时令',
+    '节日民俗': '写节令',
+    '植物花卉': '咏植物',
+    '动物': '咏动物',
+    '地名名胜': '涉地名',
+    '情感主题': '写情',
+    '人物': '写人物',
+    '生活场景': '写生活',
+    '词牌': '按词牌',
+    '其他': '相关',
+}
 
 # 体裁关系只取每位诗人 Top N 个（避免节点过多、一跳邻居爆炸）
 GENRE_TOP_N = 5
@@ -246,10 +306,10 @@ def build():
         for name, cnt in members:
             links.append({'source': by_name[name]['id'], 'target': gid, 'value': '擅长', 'count': cnt})
 
-    # 题材节点 + 涉题材关系（来自国学荟萃 poemTags）
-    # 题材数量多，只保留被 >= THEME_MIN_POETS 位图谱诗人共同涉及的，避免节点爆炸
-    # 题材与流派同义时两条边都保留：流派=群体归属，题材=写作内容，各自成类互不替代
-    theme_poets = defaultdict(list)  # 题材 -> [诗人名]
+    # 标签节点（题材/地名/时令/节日/植物…）
+    # 语义类别复用诗人小卡的 poem_tag_taxonomy，避免把「节气、地名」也塞进「题材」。
+    # 只保留被 >= THEME_MIN_POETS 位图谱诗人共同涉及的，避免节点爆炸。
+    theme_poets = defaultdict(list)  # 标签 -> [诗人名]
     for name in POET_NAMES:
         picked = 0
         for theme in themes_by_name.get(name, []):
@@ -259,12 +319,33 @@ def build():
                 continue
             theme_poets[theme].append(name)
             picked += 1
-    kept_themes = {t: v for t, v in theme_poets.items() if len(v) >= THEME_MIN_POETS}
-    for idx, (theme, members) in enumerate(sorted(kept_themes.items(), key=lambda x: -len(x[1])), start=1):
-        tid = 't%d' % idx
-        nodes.append({'id': tid, 'name': theme, 'label': 'Theme', 'category': 4})
-        for name in members:
-            links.append({'source': by_name[name]['id'], 'target': tid, 'value': '涉题材'})
+    kept_tags = {t: v for t, v in theme_poets.items() if len(v) >= THEME_MIN_POETS}
+
+    # 按小卡的类别顺序分桶，只保留实际出现的类别
+    buckets = defaultdict(list)
+    for tag, members in kept_tags.items():
+        buckets[tx.classify(tag)].append((tag, members))
+    label_cats = [c for c in tx.CATEGORY_ORDER if buckets.get(c)]
+
+    categories = list(BASE_CATEGORIES) + [
+        {'name': c, 'key': LABEL_KEYS.get(c, 'Tag'), 'color': LABEL_COLORS.get(c, '#8a8a8a')}
+        for c in label_cats
+    ]
+    cat_idx = {c['key']: i for i, c in enumerate(categories)}
+
+    tag_no = 0
+    for cat in label_cats:
+        key = LABEL_KEYS.get(cat, 'Tag')
+        for tag, members in sorted(buckets[cat], key=lambda x: -len(x[1])):
+            tag_no += 1
+            tid = 't%d' % tag_no
+            nodes.append({'id': tid, 'name': tag, 'label': key, 'category': cat_idx[key], 'tag': True})
+            for name in members:
+                links.append({
+                    'source': by_name[name]['id'],
+                    'target': tid,
+                    'value': EDGE_VALUE.get(cat, '相关'),
+                })
 
     def js(name, value):
         return 'export const %s = %s\n' % (
@@ -276,16 +357,18 @@ def build():
  *
  * 节点 id 直接复用诗人库 poets-index.json 的真实 id（如 P0002），
  * 这样从诗人卡片点「知识图谱」时聚焦才能命中对应节点。
- * 维护几十位著名唐代诗人的关系：好友 / 兄弟 / 同流派 / 祖籍 / 擅长体裁 / 涉题材。
- * 体裁与题材来自国学荟萃数据（详情分片 genres / poemTags），全为唐代诗人故不设朝代实体。
+ * 维护几十位著名唐代诗人的关系：好友 / 兄弟 / 同流派 / 祖籍 / 擅长体裁 / 涉题材等。
+ * 体裁与标签来自国学荟萃数据（详情分片 genres / poemTags），全为唐代诗人故不设朝代实体。
  * 体裁为格律形式（五/七言律绝）与乐府体（相和歌辞等曲调名已归一为「乐府」）；
- * 题材单独成类，与流派同义时两条边都保留（流派=群体归属，题材=写作内容）。
+ * 标签节点按诗人小卡的语义分层（poem_tag_taxonomy）分别归入
+ * 题材 / 地名名胜 / 时令天象 / 节日民俗 / 植物花卉 / 动物 / 情感主题 / 表达方式 等类别，
+ * 不再把节气、地名混在「题材」里。
  */
 
 '''
     with open(OUT_PATH, 'w', encoding='utf-8') as f:
         f.write(header)
-        f.write(js('POET_CATEGORIES', CATEGORIES))
+        f.write(js('POET_CATEGORIES', categories))
         f.write('\n')
         f.write(js('poetNodes', nodes))
         f.write('\n')
@@ -294,11 +377,16 @@ def build():
         f.write(js('poetGraphBios', bios))
 
     n_genre = sum(1 for n in nodes if n['label'] == 'Genre')
-    n_theme = sum(1 for n in nodes if n['label'] == 'Theme')
+    n_tag = sum(1 for n in nodes if n.get('category', 0) >= len(BASE_CATEGORIES))
     print('诗人节点: %d, 关系: %d' % (len(POET_NAMES), len(links)))
-    print('体裁节点: %d, 题材节点: %d, 其他(流派/祖籍): %d' % (
-        n_genre, n_theme, len(nodes) - len(POET_NAMES) - n_genre - n_theme
+    print('体裁节点: %d, 标签节点: %d, 其他(流派/祖籍): %d' % (
+        n_genre, n_tag, len(nodes) - len(POET_NAMES) - n_genre - n_tag
     ))
+    per = collections.Counter(
+        categories[n['category']]['name'] for n in nodes
+        if n.get('category', 0) >= len(BASE_CATEGORIES)
+    )
+    print('标签节点按类别:', dict(per))
     print('输出:', OUT_PATH)
 
 

@@ -30,6 +30,10 @@ const showPanel = computed(() => graphViews.includes(currentView.value))
 // 问答中点击关联作品时，跳转到诗词库
 const qaPoem = ref(null)
 
+// 诗人库点击代表作/题材时，带到诗词库的筛选条件（key 保证重复点击也生效）
+const poemQuery = ref(null)
+let poemQuerySeq = 0
+
 /**
  * 处理功能栏切换
  * @param {string} key - 视图标识
@@ -42,6 +46,23 @@ function changeView(key) {
   poetLife.value = null
   relations.value = []
   focusPoetId.value = null
+  if (key === 'poem-appreciation') poemQuery.value = null
+}
+
+/**
+ * 诗人库点击代表作/题材，跳转诗词库并筛选定位
+ * @param {Object} query - {mode:'title'|'tag', author, title?, topic?, label?}
+ */
+function openPoemByQuery(query) {
+  poemQuery.value = { ...query, key: ++poemQuerySeq }
+  currentView.value = 'poem-appreciation'
+}
+
+/**
+ * 诗词库清除筛选条件（回到全库浏览）
+ */
+function clearPoemQuery() {
+  poemQuery.value = null
 }
 
 /**
@@ -110,10 +131,13 @@ function showQAPoem(poem) {
       <PoetLibrary
         v-if="currentView === 'poet-cards'"
         @view-graph="goPoetGraph"
+        @open-poem="openPoemByQuery"
       />
 
       <PoemLibrary
         v-else-if="currentView === 'poem-appreciation'"
+        :query="poemQuery"
+        @clear-query="clearPoemQuery"
       />
 
       <QAView

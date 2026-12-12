@@ -1,0 +1,1125 @@
+{
+  "stats": {
+    "total": 6521,
+    "by_title": 5751,
+    "by_body": 439,
+    "by_contain": 86,
+    "by_global": 7,
+    "unmatched": 238
+  },
+  "matched_pct": 96.4,
+  "tag_count": 7381,
+  "id_with_tags": 57908,
+  "poems_with_gxhc_topic": 8455,
+  "missing_count": 238,
+  "by_topic": {
+    "送别诗": {
+      "total": 270,
+      "matched": 267
+    },
+    "咏物诗": {
+      "total": 230,
+      "matched": 221
+    },
+    "长安": {
+      "total": 222,
+      "matched": 217
+    },
+    "春天": {
+      "total": 202,
+      "matched": 200
+    },
+    "咏史诗": {
+      "total": 177,
+      "matched": 177
+    },
+    "重阳节": {
+      "total": 131,
+      "matched": 130
+    },
+    "秋天": {
+      "total": 129,
+      "matched": 127
+    },
+    "生病": {
+      "total": 125,
+      "matched": 125
+    },
+    "寒食节": {
+      "total": 114,
+      "matched": 107
+    },
+    "赠别诗": {
+      "total": 105,
+      "matched": 104
+    },
+    "竹子": {
+      "total": 103,
+      "matched": 99
+    },
+    "离别": {
+      "total": 92,
+      "matched": 92
+    },
+    "边塞诗": {
+      "total": 87,
+      "matched": 83
+    },
+    "庐山": {
+      "total": 86,
+      "matched": 85
+    },
+    "牡丹": {
+      "total": 85,
+      "matched": 83
+    },
+    "早秋": {
+      "total": 84,
+      "matched": 82
+    },
+    "雨": {
+      "total": 84,
+      "matched": 80
+    },
+    "月亮": {
+      "total": 83,
+      "matched": 79
+    },
+    "春节": {
+      "total": 81,
+      "matched": 77
+    },
+    "山水诗": {
+      "total": 73,
+      "matched": 71
+    },
+    "金陵": {
+      "total": 72,
+      "matched": 71
+    },
+    "抒情诗": {
+      "total": 69,
+      "matched": 66
+    },
+    "鹤": {
+      "total": 66,
+      "matched": 66
+    },
+    "中秋节": {
+      "total": 66,
+      "matched": 66
+    },
+    "借景抒情": {
+      "total": 65,
+      "matched": 63
+    },
+    "思乡诗": {
+      "total": 65,
+      "matched": 64
+    },
+    "山水田园诗": {
+      "total": 63,
+      "matched": 62
+    },
+    "讽喻诗": {
+      "total": 62,
+      "matched": 59
+    },
+    "友情": {
+      "total": 62,
+      "matched": 61
+    },
+    "桃花": {
+      "total": 59,
+      "matched": 57
+    },
+    "忧国忧民": {
+      "total": 57,
+      "matched": 55
+    },
+    "冬天": {
+      "total": 56,
+      "matched": 55
+    },
+    "战争": {
+      "total": 54,
+      "matched": 51
+    },
+    "华山": {
+      "total": 54,
+      "matched": 52
+    },
+    "除夕": {
+      "total": 53,
+      "matched": 50
+    },
+    "马": {
+      "total": 51,
+      "matched": 50
+    },
+    "七夕节": {
+      "total": 50,
+      "matched": 47
+    },
+    "茅山": {
+      "total": 50,
+      "matched": 49
+    },
+    "雨后": {
+      "total": 48,
+      "matched": 45
+    },
+    "荷花": {
+      "total": 47,
+      "matched": 43
+    },
+    "田园诗": {
+      "total": 47,
+      "matched": 47
+    },
+    "清明节": {
+      "total": 45,
+      "matched": 43
+    },
+    "龙门": {
+      "total": 44,
+      "matched": 44
+    },
+    "哲理诗": {
+      "total": 44,
+      "matched": 41
+    },
+    "樱桃": {
+      "total": 43,
+      "matched": 42
+    },
+    "春游": {
+      "total": 43,
+      "matched": 41
+    },
+    "辋川集": {
+      "total": 42,
+      "matched": 40
+    },
+    "雪": {
+      "total": 41,
+      "matched": 37
+    },
+    "松树": {
+      "total": 41,
+      "matched": 41
+    },
+    "科举": {
+      "total": 40,
+      "matched": 39
+    },
+    "托物言志": {
+      "total": 38,
+      "matched": 34
+    },
+    "太湖": {
+      "total": 38,
+      "matched": 38
+    },
+    "闺怨诗": {
+      "total": 38,
+      "matched": 38
+    },
+    "爱情诗": {
+      "total": 37,
+      "matched": 35
+    },
+    "上巳": {
+      "total": 34,
+      "matched": 34
+    },
+    "华清宫": {
+      "total": 34,
+      "matched": 34
+    },
+    "梅花": {
+      "total": 33,
+      "matched": 33
+    },
+    "菊花": {
+      "total": 32,
+      "matched": 29
+    },
+    "夏天": {
+      "total": 32,
+      "matched": 31
+    },
+    "羁旅诗": {
+      "total": 32,
+      "matched": 32
+    },
+    "潼关": {
+      "total": 32,
+      "matched": 30
+    },
+    "咏柳": {
+      "total": 31,
+      "matched": 31
+    },
+    "寓言诗": {
+      "total": 31,
+      "matched": 30
+    },
+    "蔷薇": {
+      "total": 31,
+      "matched": 31
+    },
+    "春雨": {
+      "total": 31,
+      "matched": 29
+    },
+    "农民": {
+      "total": 30,
+      "matched": 28
+    },
+    "王昭君": {
+      "total": 30,
+      "matched": 30
+    },
+    "暮春": {
+      "total": 30,
+      "matched": 30
+    },
+    "悼亡诗": {
+      "total": 29,
+      "matched": 28
+    },
+    "芙蓉花": {
+      "total": 29,
+      "matched": 27
+    },
+    "终南山": {
+      "total": 29,
+      "matched": 28
+    },
+    "长江": {
+      "total": 29,
+      "matched": 29
+    },
+    "叙事诗": {
+      "total": 28,
+      "matched": 27
+    },
+    "鹦鹉": {
+      "total": 28,
+      "matched": 27
+    },
+    "石榴": {
+      "total": 27,
+      "matched": 27
+    },
+    "壮志难酬": {
+      "total": 27,
+      "matched": 26
+    },
+    "祭祀": {
+      "total": 27,
+      "matched": 27
+    },
+    "黄河": {
+      "total": 27,
+      "matched": 26
+    },
+    "悲愤": {
+      "total": 27,
+      "matched": 27
+    },
+    "冬至": {
+      "total": 26,
+      "matched": 23
+    },
+    "立春": {
+      "total": 26,
+      "matched": 25
+    },
+    "嵩山": {
+      "total": 26,
+      "matched": 26
+    },
+    "风": {
+      "total": 25,
+      "matched": 23
+    },
+    "酬赠诗": {
+      "total": 24,
+      "matched": 22
+    },
+    "下棋": {
+      "total": 24,
+      "matched": 22
+    },
+    "讽刺诗": {
+      "total": 23,
+      "matched": 23
+    },
+    "题画诗": {
+      "total": 23,
+      "matched": 22
+    },
+    "禅诗": {
+      "total": 22,
+      "matched": 20
+    },
+    "立秋": {
+      "total": 20,
+      "matched": 19
+    },
+    "温泉": {
+      "total": 20,
+      "matched": 19
+    },
+    "鹭鸶": {
+      "total": 19,
+      "matched": 18
+    },
+    "日本": {
+      "total": 19,
+      "matched": 19
+    },
+    "西湖": {
+      "total": 18,
+      "matched": 16
+    },
+    "桂花": {
+      "total": 18,
+      "matched": 17
+    },
+    "杏花": {
+      "total": 18,
+      "matched": 17
+    },
+    "幽州": {
+      "total": 18,
+      "matched": 18
+    },
+    "咸阳": {
+      "total": 18,
+      "matched": 18
+    },
+    "骊山": {
+      "total": 18,
+      "matched": 18
+    },
+    "经典咏流传": {
+      "total": 17,
+      "matched": 16
+    },
+    "题壁诗": {
+      "total": 17,
+      "matched": 13
+    },
+    "蝴蝶": {
+      "total": 17,
+      "matched": 15
+    },
+    "生日": {
+      "total": 17,
+      "matched": 6
+    },
+    "湘江": {
+      "total": 16,
+      "matched": 16
+    },
+    "长城": {
+      "total": 16,
+      "matched": 14
+    },
+    "霜降": {
+      "total": 15,
+      "matched": 15
+    },
+    "香山寺": {
+      "total": 14,
+      "matched": 14
+    },
+    "杨贵妃": {
+      "total": 14,
+      "matched": 14
+    },
+    "天津": {
+      "total": 14,
+      "matched": 14
+    },
+    "秋雨": {
+      "total": 14,
+      "matched": 13
+    },
+    "端午节": {
+      "total": 14,
+      "matched": 11
+    },
+    "甘露寺": {
+      "total": 14,
+      "matched": 13
+    },
+    "岳阳楼": {
+      "total": 13,
+      "matched": 13
+    },
+    "亡国": {
+      "total": 13,
+      "matched": 13
+    },
+    "铜雀台": {
+      "total": 13,
+      "matched": 13
+    },
+    "海棠": {
+      "total": 13,
+      "matched": 12
+    },
+    "南园十三首": {
+      "total": 13,
+      "matched": 13
+    },
+    "荔枝": {
+      "total": 12,
+      "matched": 11
+    },
+    "饮酒": {
+      "total": 12,
+      "matched": 12
+    },
+    "时间": {
+      "total": 12,
+      "matched": 11
+    },
+    "爱国诗": {
+      "total": 12,
+      "matched": 12
+    },
+    "泰山": {
+      "total": 12,
+      "matched": 12
+    },
+    "诸葛亮": {
+      "total": 12,
+      "matched": 12
+    },
+    "露": {
+      "total": 12,
+      "matched": 12
+    },
+    "民歌": {
+      "total": 12,
+      "matched": 12
+    },
+    "元宵节": {
+      "total": 11,
+      "matched": 11
+    },
+    "柳絮": {
+      "total": 11,
+      "matched": 10
+    },
+    "梨花": {
+      "total": 11,
+      "matched": 10
+    },
+    "励志诗": {
+      "total": 11,
+      "matched": 10
+    },
+    "金山寺": {
+      "total": 11,
+      "matched": 11
+    },
+    "芍药": {
+      "total": 10,
+      "matched": 10
+    },
+    "兰花": {
+      "total": 10,
+      "matched": 8
+    },
+    "九华山": {
+      "total": 10,
+      "matched": 10
+    },
+    "垂虹亭": {
+      "total": 10,
+      "matched": 0
+    },
+    "紫薇": {
+      "total": 9,
+      "matched": 9
+    },
+    "婉约词": {
+      "total": 9,
+      "matched": 7
+    },
+    "鱼": {
+      "total": 9,
+      "matched": 9
+    },
+    "鄱阳湖": {
+      "total": 9,
+      "matched": 9
+    },
+    "槿花": {
+      "total": 9,
+      "matched": 9
+    },
+    "神仙": {
+      "total": 9,
+      "matched": 9
+    },
+    "小雪": {
+      "total": 9,
+      "matched": 9
+    },
+    "云": {
+      "total": 9,
+      "matched": 9
+    },
+    "金谷园": {
+      "total": 9,
+      "matched": 9
+    },
+    "时辰": {
+      "total": 8,
+      "matched": 8
+    },
+    "鹅": {
+      "total": 8,
+      "matched": 8
+    },
+    "潮州": {
+      "total": 8,
+      "matched": 8
+    },
+    "潮汕": {
+      "total": 8,
+      "matched": 8
+    },
+    "天坛": {
+      "total": 8,
+      "matched": 8
+    },
+    "西施": {
+      "total": 8,
+      "matched": 8
+    },
+    "黄雀": {
+      "total": 8,
+      "matched": 8
+    },
+    "祈雨": {
+      "total": 8,
+      "matched": 8
+    },
+    "小暑": {
+      "total": 8,
+      "matched": 8
+    },
+    "七里滩": {
+      "total": 8,
+      "matched": 8
+    },
+    "永州八记": {
+      "total": 8,
+      "matched": 0
+    },
+    "桐花": {
+      "total": 7,
+      "matched": 7
+    },
+    "儿童": {
+      "total": 7,
+      "matched": 7
+    },
+    "紫藤": {
+      "total": 7,
+      "matched": 7
+    },
+    "春分": {
+      "total": 7,
+      "matched": 7
+    },
+    "美食": {
+      "total": 7,
+      "matched": 6
+    },
+    "黄山": {
+      "total": 7,
+      "matched": 7
+    },
+    "凤凰": {
+      "total": 7,
+      "matched": 7
+    },
+    "杜鹃": {
+      "total": 7,
+      "matched": 7
+    },
+    "武侯祠": {
+      "total": 7,
+      "matched": 7
+    },
+    "蚕": {
+      "total": 7,
+      "matched": 6
+    },
+    "惠山": {
+      "total": 7,
+      "matched": 6
+    },
+    "红叶": {
+      "total": 6,
+      "matched": 6
+    },
+    "钱塘江": {
+      "total": 6,
+      "matched": 6
+    },
+    "试帖诗": {
+      "total": 6,
+      "matched": 6
+    },
+    "劳动": {
+      "total": 6,
+      "matched": 5
+    },
+    "黄鹤楼": {
+      "total": 6,
+      "matched": 6
+    },
+    "少林寺": {
+      "total": 6,
+      "matched": 5
+    },
+    "登山": {
+      "total": 6,
+      "matched": 6
+    },
+    "三吏三别": {
+      "total": 6,
+      "matched": 6
+    },
+    "腊八节": {
+      "total": 6,
+      "matched": 5
+    },
+    "霜": {
+      "total": 6,
+      "matched": 6
+    },
+    "武夷山": {
+      "total": 6,
+      "matched": 5
+    },
+    "华严寺": {
+      "total": 6,
+      "matched": 5
+    },
+    "鹳雀楼": {
+      "total": 6,
+      "matched": 6
+    },
+    "峡山寺": {
+      "total": 6,
+      "matched": 6
+    },
+    "茶花": {
+      "total": 6,
+      "matched": 3
+    },
+    "百合": {
+      "total": 5,
+      "matched": 5
+    },
+    "政治抒情诗": {
+      "total": 5,
+      "matched": 5
+    },
+    "写景": {
+      "total": 5,
+      "matched": 5
+    },
+    "萱草": {
+      "total": 5,
+      "matched": 5
+    },
+    "夏至": {
+      "total": 5,
+      "matched": 5
+    },
+    "峨眉山": {
+      "total": 5,
+      "matched": 4
+    },
+    "赤壁": {
+      "total": 5,
+      "matched": 5
+    },
+    "咏怀古迹五首": {
+      "total": 5,
+      "matched": 5
+    },
+    "衡山": {
+      "total": 5,
+      "matched": 5
+    },
+    "葡萄": {
+      "total": 5,
+      "matched": 5
+    },
+    "大雪": {
+      "total": 5,
+      "matched": 3
+    },
+    "落叶": {
+      "total": 5,
+      "matched": 5
+    },
+    "太行山": {
+      "total": 5,
+      "matched": 4
+    },
+    "雾": {
+      "total": 5,
+      "matched": 3
+    },
+    "螃蟹": {
+      "total": 5,
+      "matched": 4
+    },
+    "菩提寺": {
+      "total": 4,
+      "matched": 4
+    },
+    "新春": {
+      "total": 4,
+      "matched": 4
+    },
+    "花": {
+      "total": 4,
+      "matched": 4
+    },
+    "小寒": {
+      "total": 4,
+      "matched": 4
+    },
+    "白露": {
+      "total": 4,
+      "matched": 4
+    },
+    "栀子花": {
+      "total": 4,
+      "matched": 4
+    },
+    "青城山": {
+      "total": 4,
+      "matched": 4
+    },
+    "知音": {
+      "total": 4,
+      "matched": 4
+    },
+    "汨罗江": {
+      "total": 4,
+      "matched": 4
+    },
+    "寒山寺": {
+      "total": 4,
+      "matched": 4
+    },
+    "贺寿": {
+      "total": 4,
+      "matched": 3
+    },
+    "金钱花": {
+      "total": 4,
+      "matched": 4
+    },
+    "玫瑰": {
+      "total": 4,
+      "matched": 4
+    },
+    "钱塘湖": {
+      "total": 3,
+      "matched": 3
+    },
+    "蜡烛": {
+      "total": 3,
+      "matched": 3
+    },
+    "阴山": {
+      "total": 3,
+      "matched": 3
+    },
+    "豪放派诗词": {
+      "total": 3,
+      "matched": 3
+    },
+    "太阳": {
+      "total": 3,
+      "matched": 2
+    },
+    "做梦": {
+      "total": 3,
+      "matched": 3
+    },
+    "雨水": {
+      "total": 3,
+      "matched": 3
+    },
+    "表达喜悦": {
+      "total": 3,
+      "matched": 3
+    },
+    "雷": {
+      "total": 3,
+      "matched": 3
+    },
+    "复仇": {
+      "total": 3,
+      "matched": 2
+    },
+    "冬青": {
+      "total": 3,
+      "matched": 3
+    },
+    "乌鸦": {
+      "total": 3,
+      "matched": 3
+    },
+    "天台山": {
+      "total": 3,
+      "matched": 3
+    },
+    "龙泉寺": {
+      "total": 3,
+      "matched": 3
+    },
+    "柳宗元三戒": {
+      "total": 3,
+      "matched": 0
+    },
+    "白马寺": {
+      "total": 3,
+      "matched": 3
+    },
+    "滕王阁": {
+      "total": 3,
+      "matched": 3
+    },
+    "北邙山": {
+      "total": 3,
+      "matched": 3
+    },
+    "惠山寺": {
+      "total": 3,
+      "matched": 3
+    },
+    "烂柯山": {
+      "total": 3,
+      "matched": 3
+    },
+    "张公洞": {
+      "total": 3,
+      "matched": 3
+    },
+    "钟山": {
+      "total": 3,
+      "matched": 3
+    },
+    "湘潭": {
+      "total": 3,
+      "matched": 2
+    },
+    "槐花": {
+      "total": 3,
+      "matched": 3
+    },
+    "迎春花": {
+      "total": 2,
+      "matched": 2
+    },
+    "立冬": {
+      "total": 2,
+      "matched": 1
+    },
+    "斗鸡": {
+      "total": 2,
+      "matched": 2
+    },
+    "柿子": {
+      "total": 2,
+      "matched": 2
+    },
+    "乌衣巷": {
+      "total": 2,
+      "matched": 2
+    },
+    "立夏": {
+      "total": 2,
+      "matched": 2
+    },
+    "惊蛰": {
+      "total": 2,
+      "matched": 2
+    },
+    "处暑": {
+      "total": 2,
+      "matched": 2
+    },
+    "寒露": {
+      "total": 2,
+      "matched": 2
+    },
+    "孝子": {
+      "total": 2,
+      "matched": 2
+    },
+    "芭蕉": {
+      "total": 2,
+      "matched": 2
+    },
+    "阿房宫": {
+      "total": 2,
+      "matched": 1
+    },
+    "水仙花": {
+      "total": 2,
+      "matched": 1
+    },
+    "春梦": {
+      "total": 2,
+      "matched": 2
+    },
+    "秦始皇": {
+      "total": 2,
+      "matched": 2
+    },
+    "暴雨": {
+      "total": 2,
+      "matched": 2
+    },
+    "踏青": {
+      "total": 2,
+      "matched": 2
+    },
+    "白云泉": {
+      "total": 1,
+      "matched": 1
+    },
+    "杜鹃鸟": {
+      "total": 1,
+      "matched": 1
+    },
+    "中伏": {
+      "total": 1,
+      "matched": 1
+    },
+    "谷雨": {
+      "total": 1,
+      "matched": 1
+    },
+    "大暑": {
+      "total": 1,
+      "matched": 1
+    },
+    "小满": {
+      "total": 1,
+      "matched": 1
+    },
+    "芒种": {
+      "total": 1,
+      "matched": 1
+    },
+    "秋分": {
+      "total": 1,
+      "matched": 1
+    },
+    "大寒": {
+      "total": 1,
+      "matched": 1
+    },
+    "冀州": {
+      "total": 1,
+      "matched": 1
+    },
+    "蓟州": {
+      "total": 1,
+      "matched": 1
+    },
+    "盘山": {
+      "total": 1,
+      "matched": 1
+    },
+    "紫荆花": {
+      "total": 1,
+      "matched": 1
+    },
+    "霜花": {
+      "total": 1,
+      "matched": 0
+    },
+    "宝鸡": {
+      "total": 1,
+      "matched": 1
+    },
+    "武当山": {
+      "total": 1,
+      "matched": 1
+    },
+    "末伏": {
+      "total": 1,
+      "matched": 1
+    },
+    "钱塘江大潮": {
+      "total": 1,
+      "matched": 1
+    },
+    "星星": {
+      "total": 1,
+      "matched": 1
+    },
+    "刺桐花": {
+      "total": 1,
+      "matched": 1
+    },
+    "黄叶": {
+      "total": 1,
+      "matched": 1
+    },
+    "天宁寺": {
+      "total": 1,
+      "matched": 1
+    },
+    "鸡冠花": {
+      "total": 1,
+      "matched": 1
+    },
+    "秋葵": {
+      "total": 1,
+      "matched": 1
+    },
+    "雁门关": {
+      "total": 1,
+      "matched": 1
+    },
+    "彩虹": {
+      "total": 1,
+      "matched": 1
+    },
+    "白云亭": {
+      "total": 1,
+      "matched": 1
+    },
+    "玉兰花": {
+      "total": 1,
+      "matched": 0
+    },
+    "红梅": {
+      "total": 1,
+      "matched": 0
+    }
+  }
+}
