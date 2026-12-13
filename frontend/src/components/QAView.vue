@@ -1,6 +1,7 @@
 <script setup>
 import { ref, nextTick } from 'vue'
 import { askQuestion, fetchPoems } from '../api/index.js'
+import qaIcon from '../assets/icons/qa.png'
 
 const emit = defineEmits(['show-poem'])
 
@@ -71,7 +72,7 @@ async function showPoem(poemId) {
 
     <div ref="listEl" class="messages">
       <div v-if="messages.length === 0" class="welcome">
-        <div class="welcome-icon">Q</div>
+        <img class="welcome-icon" :src="qaIcon" alt="诗词问答" />
         <p class="welcome-title">有什么想了解的诗词？</p>
         <p class="welcome-hint">点击下方推荐问题，或直接输入你的问题</p>
         <div class="suggestions">
@@ -156,17 +157,12 @@ async function showPoem(poemId) {
 }
 
 .welcome-icon {
-  width: 52px;
-  height: 52px;
+  display: block;
+  width: 64px;
+  height: 64px;
   margin: 0 auto 16px;
-  border-radius: 50%;
-  background: var(--foreground);
-  color: var(--background);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  font-weight: 500;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .welcome-title {
@@ -175,9 +171,13 @@ async function showPoem(poemId) {
 }
 
 .welcome-hint {
-  font-size: 12px;
-  color: var(--muted-foreground);
-  margin-top: 8px;
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted-strong);
+  margin-top: 10px;
+  padding: 5px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
 }
 
 .suggestions {

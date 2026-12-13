@@ -161,6 +161,41 @@ export async function askQuestion(question, history = []) {
 }
 
 /**
+ * 调用后端大模型创作一首诗词。
+ * @param {{form?: string, genre?: string, theme?: string, imagery?: string[], style?: string}} options
+ * @returns {Promise<{title: string, genre: string, content: string, appreciation: string, imagery: string[]}>}
+ */
+export async function composePoem(options = {}) {
+  const payload = {
+    form: options.form || '诗',
+    genre: options.genre || '七言绝句',
+    theme: (options.theme || '').trim(),
+    imagery: Array.isArray(options.imagery) ? options.imagery : [],
+    style: (options.style || '').trim()
+  }
+  let response
+  try {
+    response = await fetch('/api/compose', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(150000)
+    })
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('创作超时，请稍后重试。')
+    throw new Error('无法连接创作服务，请检查网络及后端是否已启动。')
+  }
+  const body = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new Error(typeof body?.detail === 'string' ? body.detail : `创作请求失败（${response.status}）`)
+  }
+  if (typeof body?.content !== 'string' || !body.content.trim()) {
+    throw new Error('创作服务返回异常，请重试。')
+  }
+  return body
+}
+
+/**
  * 查询诗人图谱中某节点的关系列表
  * @param {Object} node - 点击的节点，含 id / label / name
  * @returns {Promise<{bio: string|null, relations: Array<{type: string, target: string}>}>}

@@ -6,6 +6,7 @@ import PoemPanel from './components/PoemPanel.vue'
 import PoetLibrary from './components/PoetLibrary.vue'
 import PoemLibrary from './components/PoemLibrary.vue'
 import QAView from './components/QAView.vue'
+import ComposeView from './components/ComposeView.vue'
 import { fetchPoemsByNode, fetchPoemsByGraphNode, fetchPoetDetail, fetchPoetWorks, hasPoetRelations } from './api/index.js'
 
 const currentView = ref('poet-cards')
@@ -171,6 +172,10 @@ function showQAPoem(poem) {
       <QAView
         v-else-if="currentView === 'qa'"
         @view-graph="openPoemGraph"
+      />
+
+      <ComposeView
+        v-else-if="currentView === 'compose'"
       />
 
       <div v-else class="graph-layout">

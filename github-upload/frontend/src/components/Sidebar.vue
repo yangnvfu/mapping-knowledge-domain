@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import poetIcon from '../assets/icons/poet.png'
 import poemIcon from '../assets/icons/poem.png'
 import qaIcon from '../assets/icons/qa.png'
+import brushIcon from '../assets/icons/brush.png'
 import poemGraphIcon from '../assets/icons/poem-graph.png'
 
 const props = defineProps({
@@ -35,6 +36,12 @@ const groups = [
     label: '诗词问答',
     icon: qaIcon,
     children: []
+  },
+  {
+    key: 'compose',
+    label: '诗词创作',
+    icon: brushIcon,
+    children: []
   }
 ]
 
@@ -64,7 +71,7 @@ function select(key) {
         <button
           class="group-btn"
           :class="{ active: props.current.startsWith(group.key) }"
-          @click="group.children.length ? toggleGroup(group.key) : select('qa')"
+          @click="group.children.length ? toggleGroup(group.key) : select(group.key)"
         >
           <img class="group-icon" :src="group.icon" :alt="group.label" />
           <span class="group-label">{{ group.label }}</span>
