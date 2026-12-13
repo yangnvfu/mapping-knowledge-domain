@@ -1,5 +1,7 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   node: { type: Object, default: null },
   poems: { type: Array, default: () => [] },
   loading: { type: Boolean, default: false },
@@ -8,6 +10,34 @@ defineProps({
   poetBio: { type: String, default: null },
   poetLife: { type: String, default: null },
   relations: { type: Array, default: () => [] }
+})
+
+/**
+ * 诗人图谱节点分流：诗人 / 代表作 / 体裁·祖籍·流派（仅邻居）/ 题材·标签（诗+邻居）
+ * @returns {string} poet | work | struct | topic
+ */
+const kind = computed(() => {
+  const label = props.node?.label
+  if (label === 'Poet') return 'poet'
+  if (label === 'Work') return 'work'
+  if (['Genre', 'Origin', 'School'].includes(label)) return 'struct'
+  return 'topic'
+})
+
+const inPoetGraph = computed(() => props.mode === 'poet')
+// 人物简介仅诗人展示
+const showBio = computed(() => inPoetGraph.value && kind.value === 'poet')
+// 一跳邻居：除代表作外均展示（代表作只展示诗原文）
+const showNeighbors = computed(() => inPoetGraph.value && kind.value !== 'work')
+// 诗原文：体裁/祖籍/流派不取不展示；诗词图谱节点始终展示
+const showPoems = computed(() => !inPoetGraph.value || kind.value !== 'struct')
+
+const relationsTitle = computed(() => kind.value === 'poet' ? '关联关系' : '关联节点')
+const poemsTitle = computed(() => {
+  if (!inPoetGraph.value) return ''
+  if (kind.value === 'poet') return '图谱收录作品'
+  if (kind.value === 'work') return '作品原文'
+  return `与「${props.node?.name}」相关的诗词`
 })
 </script>
 
@@ -24,27 +54,31 @@ defineProps({
         <span class="node-type">{{ node.categoryName }}</span>
       </div>
 
-      <!-- 诗人图谱视图：简介 + 人物简介 + 关系列表 -->
-      <template v-if="mode === 'poet'">
+      <!-- 诗人图谱：人物简介（仅诗人） -->
+      <template v-if="showBio">
         <p v-if="poetBio" class="bio">{{ poetBio }}</p>
-
         <template v-if="poetLife">
           <div class="section-label">人物简介</div>
           <p class="poet-life">{{ poetLife }}</p>
         </template>
+      </template>
 
-        <div class="section-label">关联关系</div>
+      <!-- 一跳邻居：诗人/题材/体裁/祖籍/流派，代表作除外 -->
+      <template v-if="showNeighbors">
+        <div class="section-label">{{ relationsTitle }}</div>
         <p v-if="relations.length === 0 && !loading" class="hint">暂无关联</p>
         <ul v-else class="relation-list">
           <li v-for="(r, i) in relations" :key="i" class="relation-item">
             <span class="rel-type">{{ r.type }}</span>
             <span class="rel-target">{{ r.target }}</span>
+            <span v-if="r.label && r.label !== 'Poet'" class="rel-kind">{{ r.label }}</span>
           </li>
         </ul>
       </template>
 
-      <template v-if="mode === 'poem' || node.label === 'Poet'">
-        <div v-if="mode === 'poet'" class="section-label works-label">图谱收录作品</div>
+      <!-- 诗原文：诗人/代表作/题材标签，体裁祖籍流派除外 -->
+      <template v-if="showPoems">
+        <div v-if="poemsTitle" class="section-label works-label">{{ poemsTitle }}</div>
         <p v-if="loading" class="hint">加载中...</p>
         <p v-else-if="error" class="hint" role="alert">{{ error }}</p>
         <template v-else>
@@ -165,6 +199,13 @@ defineProps({
 
 .rel-target {
   font-weight: 500;
+  flex: 1;
+}
+
+.rel-kind {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  opacity: 0.75;
 }
 
 .poem-card {

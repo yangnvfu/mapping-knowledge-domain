@@ -30,6 +30,9 @@ import {
   poetGraphBios
 } from '../data/poetGraph.js'
 
+// 诗人图谱节点关联作品：走本地 64k 索引，与诗人卡片跳转同源
+import { findPoemsByTitle, findPoemsByTopic, loadPoemContents, loadPoemIndex } from './poems.js'
+
 /** 诗人图谱中收录了关系数据的诗人 id 集合 */
 const poetGraphIdSet = new Set(
   poetNodes.filter(n => n.label === 'Poet').map(n => n.id)
@@ -165,8 +168,18 @@ export async function askQuestion(question) {
  * @returns {Promise<{bio: string|null, relations: Array<{type: string, target: string}>}>}
  */
 export async function fetchPoetDetail(node) {
+  // 一跳邻居：所有节点通用——诗人显示「关联关系」，题材/体裁/流派等显示「关联节点」
+  const relations = poetLinks
+    .filter(l => l.source === node.id || l.target === node.id)
+    .map(l => {
+      const otherId = l.source === node.id ? l.target : l.source
+      const other = poetNodes.find(n => n.id === otherId)
+      return { type: l.value, target: other?.name || otherId, label: other?.label || '' }
+    })
+
   if (node.label !== 'Poet') {
-    return { bio: null, life: null, bioSource: null, relations: [] }
+    // 非诗人节点没有人物简介，但提供连接到该实体的其他节点
+    return { bio: null, life: null, bioSource: null, relations }
   }
 
   // 完整人物简介来自本地详情分片（古墨书 / 维基等真实数据），按需加载
@@ -185,13 +198,6 @@ export async function fetchPoetDetail(node) {
     ? null
     : (full?.bio || poetGraphBios[node.id] || poetDetails[node.id]?.bio || null)
   const bioSource = full?.bioSource || null
-  const relations = poetLinks
-    .filter(l => l.source === node.id || l.target === node.id)
-    .map(l => {
-      const otherId = l.source === node.id ? l.target : l.source
-      const other = poetNodes.find(n => n.id === otherId)
-      return { type: l.value, target: other?.name || otherId }
-    })
 
   return { bio, life, bioSource, relations }
 }
@@ -233,4 +239,45 @@ export async function fetchPoemsByNode(node) {
   })
 
   return Promise.resolve(result)
+}
+
+/** 诗人图谱里可按标签检索的节点类型 */
+const TAG_NODE_LABELS = new Set([
+  'Theme', 'Carrier', 'Expression', 'Style', 'Form', 'Season',
+  'Festival', 'Plant', 'Animal', 'Place', 'Emotion', 'Role',
+  'Life', 'Cipai', 'Tag', 'School', 'Origin', 'Genre'
+])
+
+/**
+ * 诗人图谱中点击诗人 / 代表作 / 题材 / 标签时，从本地 64k 索引取关联诗词。
+ * @param {Object} node - 图谱节点，含 label / name / poet
+ * @param {number} [limit] - 返回条数
+ * @returns {Promise<Array<{id:string,title:string,author:string,dynasty:string,content:string}>>}
+ */
+export async function fetchPoemsByGraphNode(node, limit = 8) {
+  const name = (node.name || '').trim()
+  if (!name) return []
+  const poet = (node.poet || '').trim()
+
+  let items = []
+  if (node.label === 'Poet') {
+    const index = await loadPoemIndex()
+    items = index.filter(p => p.a === name)
+  } else if (node.label === 'Work') {
+    items = await findPoemsByTitle(name, poet)
+  } else if (node.tag || TAG_NODE_LABELS.has(node.label)) {
+    const res = await findPoemsByTopic(name, poet ? { author: poet } : {})
+    items = res?.list || []
+  }
+  if (!items.length) return []
+
+  const picked = items.slice(0, limit)
+  const contents = await loadPoemContents(picked.map(p => p.id))
+  return picked.map(p => ({
+    id: p.id,
+    title: p.t,
+    author: p.a,
+    dynasty: p.d,
+    content: contents[p.id] || ''
+  }))
 }

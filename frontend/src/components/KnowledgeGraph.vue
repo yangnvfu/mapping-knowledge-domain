@@ -199,7 +199,8 @@ function buildOption(data) {
             symbolSize: hasAvatar
               ? 50
               : (n.tag ? 20
-                : (n.label === 'Poem' ? 34 : (n.label === 'Genre' ? 24 : 26))),
+                : (n.label === 'Work' ? 22
+                  : (n.label === 'Poem' ? 34 : (n.label === 'Genre' ? 24 : 26)))),
             categoryName: cat?.name,
             itemStyle: { color: cat?.color }
           }

@@ -6,7 +6,7 @@ import PoemPanel from './components/PoemPanel.vue'
 import PoetLibrary from './components/PoetLibrary.vue'
 import PoemLibrary from './components/PoemLibrary.vue'
 import QAView from './components/QAView.vue'
-import { fetchPoemsByNode, fetchPoetDetail, fetchPoetWorks, hasPoetRelations } from './api/index.js'
+import { fetchPoemsByNode, fetchPoemsByGraphNode, fetchPoetDetail, fetchPoetWorks, hasPoetRelations } from './api/index.js'
 
 const currentView = ref('poet-cards')
 
@@ -96,7 +96,9 @@ async function handleNodeClick(node) {
       poetBio.value = detail.bio
       poetLife.value = detail.life
       relations.value = detail.relations
-      const works = await fetchPoetWorks(node)
+      const works = node.label === 'Poet'
+        ? await fetchPoetWorks(node)
+        : await fetchPoemsByGraphNode(node)
       if (version === selectionVersion) poems.value = works
     } else {
       const works = await fetchPoemsByNode(node)

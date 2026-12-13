@@ -80,10 +80,13 @@ def source_poem_ids():
     annotations = read_csv(data / "tang_poems_complete.csv")
     mapping = {}
     for original, annotation in zip(originals, annotations, strict=True):
+        # Windows 下 Git 可能把 CSV 内嵌换行检出为 CRLF，先统一成 LF 再比对，
+        # 否则 split("\n") 会残留 \r，导致正文永远不相等。
+        content = original["content"].replace("\r\n", "\n").replace("\r", "\n")
         if (
             (original["title"], original["author"], original["dynasty"])
             != (annotation["标题"], annotation["作者"], annotation["朝代"])
-            or annotation["正文"] != " / ".join(original["content"].split("\n"))
+            or annotation["正文"] != " / ".join(content.split("\n"))
         ):
             raise RuntimeError("诗词来源 ID 与图谱 ID 的对应数据不一致。")
         if original["id"] in mapping:
@@ -93,6 +96,9 @@ def source_poem_ids():
 
 
 def graph_poem_id(identifier):
+    # 已经是图谱 ID（T000001 形式）时无需构造映射表，直接返回。
+    if identifier.startswith("T") and len(identifier) == 7 and identifier[1:].isdigit():
+        return identifier
     return source_poem_ids().get(identifier, identifier)
 
 

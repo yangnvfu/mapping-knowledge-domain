@@ -51,7 +51,9 @@ BASE_CATEGORIES = [
     {'name': '流派', 'key': 'School', 'color': '#7b6fb0'},
     {'name': '祖籍', 'key': 'Origin', 'color': '#4a8f6b'},
     {'name': '体裁', 'key': 'Genre', 'color': '#b07aa1'},
+    {'name': '代表作', 'key': 'Work', 'color': '#d08a4a'},
 ]
+WORK_CATEGORY_INDEX = len(BASE_CATEGORIES) - 1
 
 # 中文类别 -> 图谱类别 key / 颜色（与 poet_tag_taxonomy.CATEGORY_ORDER 对齐）
 LABEL_KEYS = {
@@ -107,13 +109,12 @@ EDGE_VALUE = {
     '其他': '相关',
 }
 
-# 体裁关系只取每位诗人 Top N 个（避免节点过多、一跳邻居爆炸）
-GENRE_TOP_N = 5
-# 体裁目标节点最少被几位诗人擅长才保留（低频体裁不建节点，保持图谱聚焦）
-GENRE_MIN_POETS = 2
-# 题材关系每位诗人取 Top N、至少被几位图谱诗人涉及才建节点（保持聚焦）
-THEME_TOP_N = 8
-THEME_MIN_POETS = 3
+# 体裁/标签不再裁剪：与诗人卡片保持完全一致，卡片上有就进图谱。
+# 常量保留仅为兼容旧调用，取值已放宽到实际数据不可能触及的上限。
+GENRE_TOP_N = 999
+GENRE_MIN_POETS = 1
+THEME_TOP_N = 999
+THEME_MIN_POETS = 1
 
 # 体裁归一：国学荟萃的「相和歌辞」是乐府曲调名，与「乐府 / 乐府三绝」同属乐府体式，
 # 统一合并为一个「乐府」体裁节点（同一诗人多条合并计数），避免同类曲调各占一个节点。
@@ -205,13 +206,15 @@ def load_index():
 
 
 def load_genres():
-    """从详情分片读取每位诗人的体裁/题材（国学荟萃数据）。
-    返回 (genres_by_name, themes_by_name)：
+    """从详情分片读取每位诗人的体裁/题材/代表作（国学荟萃 + 诗人小卡同源数据）。
+    返回 (genres_by_name, themes_by_name, works_by_name)：
       genres_by_name: name -> [(体裁, 数量), ...]  来自 genres
-      themes_by_name: name -> [题材名, ...]        来自 poemTags(已按数量降序)
+      themes_by_name: name -> [标签名, ...]        来自 poemTags
+      works_by_name:  name -> [代表作标题, ...]   来自 majorWorks
     """
     genres_by = {}
     themes_by = {}
+    works_by = {}
     for path in glob.glob(os.path.join(DETAIL_DIR, 'detail-*.json')):
         with open(path, encoding='utf-8') as f:
             for r in json.load(f):
@@ -230,7 +233,10 @@ def load_genres():
                 tags = r.get('poemTags') or []
                 if tags:
                     themes_by[name] = list(tags)[:THEME_TOP_N * 3]
-    return genres_by, themes_by
+                works = r.get('majorWorks') or []
+                if works:
+                    works_by[name] = list(dict.fromkeys(w for w in works if w))
+    return genres_by, themes_by, works_by
 
 
 def clean_summary(text):
@@ -245,7 +251,7 @@ def clean_summary(text):
 
 def build():
     by_name = load_index()
-    genres_by_name, themes_by_name = load_genres()
+    genres_by_name, themes_by_name, works_by_name = load_genres()
 
     missing = [n for n in POET_NAMES if n not in by_name]
     if missing:
@@ -306,6 +312,19 @@ def build():
         for name, cnt in members:
             links.append({'source': by_name[name]['id'], 'target': gid, 'value': '擅长', 'count': cnt})
 
+    # 代表作节点 + 代表作关系（与诗人小卡「代表作」同源：详情分片 majorWorks）
+    # 每位诗人单独建节点并带 poet 字段，点击时用「标题 + 作者」到诗词库定位。
+    work_no = 0
+    for name in POET_NAMES:
+        for work in works_by_name.get(name, []):
+            work_no += 1
+            wid = 'w%d' % work_no
+            nodes.append({
+                'id': wid, 'name': work, 'label': 'Work',
+                'category': WORK_CATEGORY_INDEX, 'poet': name, 'work': True,
+            })
+            links.append({'source': by_name[name]['id'], 'target': wid, 'value': '代表作'})
+
     # 标签节点（题材/地名/时令/节日/植物…）
     # 语义类别复用诗人小卡的 poem_tag_taxonomy，避免把「节气、地名」也塞进「题材」。
     # 只保留被 >= THEME_MIN_POETS 位图谱诗人共同涉及的，避免节点爆炸。
@@ -358,7 +377,8 @@ def build():
  * 节点 id 直接复用诗人库 poets-index.json 的真实 id（如 P0002），
  * 这样从诗人卡片点「知识图谱」时聚焦才能命中对应节点。
  * 维护几十位著名唐代诗人的关系：好友 / 兄弟 / 同流派 / 祖籍 / 擅长体裁 / 涉题材等。
- * 体裁与标签来自国学荟萃数据（详情分片 genres / poemTags），全为唐代诗人故不设朝代实体。
+ * 体裁、标签、代表作均来自诗人小卡同源的详情分片（genres / poemTags / majorWorks），
+ * 全为唐代诗人故不设朝代实体。标签不再按数量裁剪，卡片上有就进图谱。
  * 体裁为格律形式（五/七言律绝）与乐府体（相和歌辞等曲调名已归一为「乐府」）；
  * 标签节点按诗人小卡的语义分层（poem_tag_taxonomy）分别归入
  * 题材 / 地名名胜 / 时令天象 / 节日民俗 / 植物花卉 / 动物 / 情感主题 / 表达方式 等类别，
@@ -377,10 +397,12 @@ def build():
         f.write(js('poetGraphBios', bios))
 
     n_genre = sum(1 for n in nodes if n['label'] == 'Genre')
+    n_work = sum(1 for n in nodes if n['label'] == 'Work')
     n_tag = sum(1 for n in nodes if n.get('category', 0) >= len(BASE_CATEGORIES))
     print('诗人节点: %d, 关系: %d' % (len(POET_NAMES), len(links)))
-    print('体裁节点: %d, 标签节点: %d, 其他(流派/祖籍): %d' % (
-        n_genre, n_tag, len(nodes) - len(POET_NAMES) - n_genre - n_tag
+    print('体裁节点: %d, 代表作节点: %d, 标签节点: %d, 其他(流派/祖籍): %d' % (
+        n_genre, n_work, n_tag,
+        len(nodes) - len(POET_NAMES) - n_genre - n_work - n_tag
     ))
     per = collections.Counter(
         categories[n['category']]['name'] for n in nodes
